@@ -66,6 +66,9 @@ func parseToken(tokenStr string, deps *router.Deps) (*tokenClaims, error) {
 func extractToken(c *gin.Context) string {
 	auth := c.GetHeader("Authorization")
 	if auth == "" {
+		auth = c.GetHeader("access_token")
+	}
+	if auth == "" {
 		auth = c.Query("token")
 	}
 	if auth == "" {

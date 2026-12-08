@@ -165,7 +165,7 @@ func QueryPersonalNotes(deps *router.Deps) gin.HandlerFunc {
 			query = query.Where("task_id = ?", req.Param.TaskID)
 		}
 		var tasks []model.AITranscriptionTask
-		query.Order("create_time DESC").Find(&tasks)
+		query.Order("created_at DESC").Find(&tasks)
 		notes := make([]map[string]interface{}, len(tasks))
 		for i, t := range tasks {
 			notes[i] = map[string]interface{}{

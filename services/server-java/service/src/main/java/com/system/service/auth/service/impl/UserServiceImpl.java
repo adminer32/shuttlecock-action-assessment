@@ -57,11 +57,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
 
 
-        if (StrUtil.isBlank(turnstileToken)) {
-            throw new MyException("NEED_CAPTCHA");
+        if (turnstileEnabled) {
+            if (StrUtil.isBlank(turnstileToken)) {
+                throw new MyException("NEED_CAPTCHA");
+            }
+            verifyTurnstile(turnstileToken);
         }
-
-        verifyTurnstile(turnstileToken);
 
         if (!"TEACHER".equalsIgnoreCase(user.getRole())) {
             throw new MyException("该账号并非老师账号，无权登录");
@@ -118,6 +119,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public void logout() {
         StpUtil.logout();
     }
+
+    @org.springframework.beans.factory.annotation.Value("${cloudflare.turnstile.enabled:false}")
+    private boolean turnstileEnabled;
 
     @org.springframework.beans.factory.annotation.Value("${cloudflare.turnstile.secret:1x0000000000000000000000000000000AA}")
     private String turnstileSecret;

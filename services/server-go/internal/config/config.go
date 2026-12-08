@@ -9,57 +9,57 @@ import (
 // Config 是服务端的全部配置项。
 // 配置优先级：环境变量 > configs/config.json > 内置默认值。
 type Config struct {
-	ServerAddr          string
-	VideoBasePath       string
-	UploadsPath         string
-	Database            DatabaseConfig
-	Redis               RedisConfig
-	JWT                 JWTConfig
-	DeepSeek            DeepSeekConfig
-	DashScope           DashScopeConfig
-	SendGrid            SendGridConfig
-	CloudflareTurnstile CloudflareConfig
+	ServerAddr          string           `json:"server_addr"`
+	VideoBasePath       string           `json:"video_base_path"`
+	UploadsPath         string           `json:"uploads_path"`
+	Database            DatabaseConfig   `json:"database"`
+	Redis               RedisConfig      `json:"redis"`
+	JWT                 JWTConfig        `json:"jwt"`
+	DeepSeek            DeepSeekConfig   `json:"deepseek"`
+	DashScope           DashScopeConfig  `json:"dashscope"`
+	SendGrid            SendGridConfig   `json:"sendgrid"`
+	CloudflareTurnstile CloudflareConfig `json:"cloudflare_turnstile"`
 }
 
 type DatabaseConfig struct {
-	Host     string
-	Port     string
-	User     string
-	Password string
-	DBName   string
-	Charset  string
+	Host     string `json:"host"`
+	Port     string `json:"port"`
+	User     string `json:"user"`
+	Password string `json:"password"`
+	DBName   string `json:"db_name"`
+	Charset  string `json:"charset"`
 }
 
 type RedisConfig struct {
-	Host     string
-	Port     string
-	Password string
-	DB       int
+	Host     string `json:"host"`
+	Port     string `json:"port"`
+	Password string `json:"password"`
+	DB       int    `json:"db"`
 }
 
 type JWTConfig struct {
-	Secret        string
-	AccessExpiry  int64 // seconds
-	RefreshExpiry int64
+	Secret        string `json:"secret"`
+	AccessExpiry  int64  `json:"access_expiry"` // seconds
+	RefreshExpiry int64  `json:"refresh_expiry"`
 }
 
 type DeepSeekConfig struct {
-	APIKey  string
-	BaseURL string
-	Model   string
+	APIKey  string `json:"api_key"`
+	BaseURL string `json:"base_url"`
+	Model   string `json:"model"`
 }
 
 type DashScopeConfig struct {
-	APIKey string
+	APIKey string `json:"api_key"`
 }
 
 type SendGridConfig struct {
-	APIKey string
+	APIKey string `json:"api_key"`
 }
 
 type CloudflareConfig struct {
-	SiteKey   string
-	SecretKey string
+	SiteKey   string `json:"site_key"`
+	SecretKey string `json:"secret_key"`
 }
 
 // Load 读取配置文件，并在其后用环境变量覆盖，便于容器化部署。
@@ -69,13 +69,11 @@ func Load(path ...string) *Config {
 		cfgPath = path[0]
 	}
 
-	var cfg Config
+	cfg := *defaultConfig()
 	if data, err := os.ReadFile(cfgPath); err == nil {
 		if err := json.Unmarshal(data, &cfg); err != nil {
 			cfg = *defaultConfig()
 		}
-	} else {
-		cfg = *defaultConfig()
 	}
 
 	applyEnv(&cfg)

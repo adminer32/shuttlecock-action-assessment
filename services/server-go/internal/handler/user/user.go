@@ -2,9 +2,12 @@ package user
 
 import (
 	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/hex"
 	"mime/multipart"
 	"net/http"
+	"github.com/adminer32/shuttlecock-action-assessment/services/server-go/internal/model"
 	"github.com/adminer32/shuttlecock-action-assessment/services/server-go/internal/router"
 	"github.com/adminer32/shuttlecock-action-assessment/services/server-go/pkg/response"
 	"strings"
@@ -28,14 +31,7 @@ func Login(deps *router.Deps) gin.HandlerFunc {
 			return
 		}
 
-		var user struct {
-			ID           uint   `gorm:"primaryKey" json:"id"`
-			Username     string `gorm:"uniqueIndex;size:50" json:"username"`
-			PasswordHash string `gorm:"column:password_hash;size:128" json:"-"`
-			PasswordSalt string `gorm:"column:password_salt;size:16" json:"-"`
-			Role         string `gorm:"type:enum('ADMIN','TEACHER','STUDENT')" json:"role"`
-			Active       bool   `gorm:"default:false" json:"active"`
-		}
+		var user model.User
 		if err := deps.DB.Where("username = ?", req.Username).First(&user).Error; err != nil {
 			c.JSON(http.StatusOK, gin.H{"success": false, "message": "用户名或密码错误"})
 			return
@@ -44,7 +40,7 @@ func Login(deps *router.Deps) gin.HandlerFunc {
 			c.JSON(http.StatusOK, gin.H{"success": false, "message": "账号未激活"})
 			return
 		}
-		if !bcryptCompare([]byte(user.PasswordHash), []byte(req.Password+user.PasswordSalt)) {
+		if !verifyPassword(user.PasswordHash, req.Password, user.PasswordSalt) {
 			c.JSON(http.StatusOK, gin.H{"success": false, "message": "用户名或密码错误"})
 			return
 		}
@@ -54,16 +50,79 @@ func Login(deps *router.Deps) gin.HandlerFunc {
 	}
 }
 
-// CheckToken GET /token
+// CheckToken GET /token and GET /api/v0/student/auth/token
 func CheckToken(deps *router.Deps) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		token := extractToken(c)
 		claims, err := parseToken(token, deps)
 		if err != nil {
-			c.JSON(http.StatusOK, gin.H{"success": false, "valid": false})
+			c.JSON(http.StatusOK, gin.H{
+				"success":             false,
+				"valid":               false,
+				"access_token_valid":  false,
+				"refresh_token_valid": false,
+			})
 			return
 		}
-		c.JSON(http.StatusOK, gin.H{"success": true, "valid": true, "user_id": claims.UserID, "role": claims.Role})
+		c.JSON(http.StatusOK, gin.H{
+			"success":             true,
+			"valid":               true,
+			"access_token_valid":  true,
+			"refresh_token_valid": true,
+			"user_id":             claims.UserID,
+			"role":                claims.Role,
+		})
+	}
+}
+
+// RegisterStudent POST /api/v0/student/auth/vtoken
+func RegisterStudent(deps *router.Deps) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		var req struct {
+			Username string `json:"username" binding:"required"`
+			Password string `json:"password" binding:"required"`
+			Email    string `json:"email"`
+		}
+		if err := c.ShouldBindJSON(&req); err != nil {
+			c.JSON(http.StatusOK, gin.H{"success": false, "message": "请填写完整的注册信息"})
+			return
+		}
+		var existing model.User
+		if err := deps.DB.Where("username = ?", req.Username).First(&existing).Error; err == nil {
+			c.JSON(http.StatusOK, gin.H{"success": false, "message": "用户名已存在"})
+			return
+		}
+
+		salt := randomCode(8)
+		hash, err := hashPassword(req.Password, salt)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": "密码处理失败"})
+			return
+		}
+		newUser := model.User{
+			Username:     req.Username,
+			PasswordHash: hash,
+			PasswordSalt: salt,
+			Role:         "STUDENT",
+			Active:       true,
+			Email:        req.Email,
+		}
+		if err := deps.DB.Create(&newUser).Error; err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": "创建账号失败"})
+			return
+		}
+		profile := model.StudentProfile{
+			UserID:    newUser.ID,
+			StudentID: 20260000 + newUser.ID,
+			RealName:  newUser.Username,
+			Gender:    "未知",
+			Grade:     2026,
+			Major:     "体育教育",
+			ClassID:   "1",
+			Email:     req.Email,
+		}
+		_ = deps.DB.Create(&profile).Error
+		c.JSON(http.StatusOK, gin.H{"success": true, "message": "注册成功，可直接登录"})
 	}
 }
 
@@ -82,11 +141,7 @@ func RefreshToken(deps *router.Deps) gin.HandlerFunc {
 			response.Unauthorized(c, "refresh token 无效")
 			return
 		}
-		var user struct {
-			ID       uint   `gorm:"primaryKey" json:"id"`
-			Username string `json:"username"`
-			Role     string `json:"role"`
-		}
+		var user model.User
 		if err := deps.DB.First(&user, claims.UserID).Error; err != nil {
 			response.Unauthorized(c, "用户不存在")
 			return
@@ -205,6 +260,9 @@ func parseToken(tokenStr string, deps *router.Deps) (*TokenClaims, error) {
 func extractToken(c *gin.Context) string {
 	auth := c.GetHeader("Authorization")
 	if auth == "" {
+		auth = c.GetHeader("access_token")
+	}
+	if auth == "" {
 		auth = c.Query("token")
 	}
 	if auth == "" {
@@ -219,6 +277,37 @@ func extractToken(c *gin.Context) string {
 
 func bcryptCompare(hashed []byte, data []byte) bool {
 	return bcrypt.CompareHashAndPassword(hashed, data) == nil
+}
+
+func sha256Hex(s string) string {
+	sum := sha256.Sum256([]byte(s))
+	return hex.EncodeToString(sum[:])
+}
+
+func hashPassword(password, salt string) (string, error) {
+	raw := password + salt
+	if len(raw) > 72 {
+		raw = sha256Hex(raw)
+	}
+	b, err := bcrypt.GenerateFromPassword([]byte(raw), bcrypt.DefaultCost)
+	if err != nil {
+		return "", err
+	}
+	return string(b), nil
+}
+
+func verifyPassword(storedHash, reqPassword, salt string) bool {
+	raw := reqPassword + salt
+	if strings.HasPrefix(storedHash, "$2") {
+		if len(raw) <= 72 && bcryptCompare([]byte(storedHash), []byte(raw)) {
+			return true
+		}
+		return bcryptCompare([]byte(storedHash), []byte(sha256Hex(raw)))
+	}
+	if subtle.ConstantTimeCompare([]byte(strings.ToLower(storedHash)), []byte(sha256Hex(raw))) == 1 {
+		return true
+	}
+	return subtle.ConstantTimeCompare([]byte(strings.ToLower(storedHash)), []byte(strings.ToLower(reqPassword))) == 1
 }
 
 func saveUpload(file *multipart.FileHeader, basePath string) string {

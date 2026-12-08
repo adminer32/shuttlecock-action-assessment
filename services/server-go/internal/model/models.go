@@ -155,7 +155,7 @@ type Schedule struct {
 	ID           uint      `gorm:"primaryKey" json:"id"`
 	StudentID    uint      `gorm:"not null;index" json:"student_id"`
 	ScheduleDate time.Time `gorm:"type:date;not null" json:"schedule_date"`
-	Time         string    `gorm:"type:time;not null" json:"time"`
+	Time         string    `gorm:"size:20;not null" json:"time"`
 	Type         string    `gorm:"size:50;default:'warning'" json:"type"`
 	Content      string    `gorm:"type:text" json:"content"`
 	CreatedAt    time.Time `gorm:"autoCreateTime" json:"created_at"`

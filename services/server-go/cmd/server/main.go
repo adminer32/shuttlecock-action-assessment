@@ -56,6 +56,13 @@ func main() {
 	r.GET("/captcha", user.GetCaptcha(deps))
 	r.POST("/file/operation/upload", user.UploadFile(deps))
 
+	// 学生端前端认证路由兼容（无 JWT）
+	r.POST("/api/v0/student/auth/token", user.Login(deps))
+	r.GET("/api/v0/student/auth/token", user.CheckToken(deps))
+	r.POST("/api/v0/student/auth/token/refresh", user.RefreshToken(deps))
+	r.POST("/api/v0/student/auth/vtoken", user.RegisterStudent(deps))
+	r.GET("/api/v0/public/challenge/captcha", user.GetCaptcha(deps))
+
 	jwtAuth := middleware.JWTAuth(deps)
 
 	api := r.Group("/api", jwtAuth)
@@ -75,6 +82,11 @@ func main() {
 	api.GET("/video/history/detail", video.GetHistoryDetail(deps))
 	api.DELETE("/video/history/del", video.DeleteHistory(deps))
 	api.POST("/ai/NotePolishing", ai.NotePolishing(deps))
+	api.POST("/ai/queryPersonalNotes", ai.QueryPersonalNotes(deps))
+	api.POST("/ai/addTranscriptionTask", ai.AddTranscriptionTask(deps))
+	api.POST("/ai/updateNote", ai.UpdateNote(deps))
+	api.DELETE("/ai/del", ai.DeleteNotes(deps))
+	api.GET("/ai/queryTaskStatus", ai.QueryTaskStatus(deps))
 	api.GET("/visualization/getMotionNameAnalysis", student.GetMotionNameAnalysis(deps))
 	api.GET("/visualization/queryHistoricalTrends", student.GetHistoricalTrends(deps))
 	api.GET("/visualization/getStatsByCreateBy", student.GetStatsByCreateBy(deps))
@@ -111,6 +123,7 @@ func main() {
 	st.PUT("/physique/", student.UpdatePhysiqueData(deps))
 	st.GET("/auth/", student.GetProfile(deps))
 	st.POST("/auth/", student.CreateProfile(deps))
+	st.GET("/users/", student.GetCurrentStudentUser(deps))
 	st.GET("/users/profile", student.GetUserProfile(deps))
 
 	tch := v0.Group("/teacher")

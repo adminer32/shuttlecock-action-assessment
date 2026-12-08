@@ -3,6 +3,8 @@ server:
 
 cloudflare:
   turnstile:
+    # 是否启用 Cloudflare Turnstile 人机验证；本地开发/演示默认关闭，生产部署请设为 true 并注入真实 Secret
+    enabled: ${CLOUDFLARE_TURNSTILE_ENABLED:false}
     # Cloudflare Turnstile 的 Secret Key，测试用官方固定值；生产请改用环境变量注入
     secret: ${CLOUDFLARE_TURNSTILE_SECRET:1x0000000000000000000000000000000AA}
 
