@@ -419,8 +419,7 @@ const deleteNote = () => {
                         <span class="iconfont icon-Ai"></span>
                     </div>
                     <div class="header-text">
-                        <h3>AI学习</h3>
-                        <p>智能学习伴侣</p>
+                        <h3>AI 学习伴侣</h3>
                     </div>
                 </div>
 
@@ -639,7 +638,7 @@ const deleteNote = () => {
     flex-direction: column;
     height: 100vh;
     overflow: hidden;
-    background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+    background: #f3efe6;
 
     .main {
         flex: 1;
@@ -648,15 +647,14 @@ const deleteNote = () => {
 
         .sidebar {
             width: 300px;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(20px);
-            border-right: 1px solid rgba(24, 144, 255, 0.1);
+            background: #10151d;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
             transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 4px 0 24px rgba(24, 144, 255, 0.08);
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.16);
 
             &.collapse {
                 width: 0;
@@ -673,7 +671,7 @@ const deleteNote = () => {
                 .decoration-circle {
                     position: absolute;
                     border-radius: 50%;
-                    background: linear-gradient(135deg, rgba(24, 144, 255, 0.15), rgba(105, 192, 255, 0.08));
+                    background: radial-gradient(circle, rgba(255, 77, 45, 0.2) 0%, transparent 70%);
 
                     &.circle-1 {
                         width: 160px;
@@ -687,6 +685,7 @@ const deleteNote = () => {
                         height: 100px;
                         top: 70px;
                         left: -30px;
+                        background: radial-gradient(circle, rgba(0, 229, 160, 0.12) 0%, transparent 70%);
                     }
                 }
             }
@@ -703,11 +702,11 @@ const deleteNote = () => {
                     width: 44px;
                     height: 44px;
                     border-radius: 12px;
-                    background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                    background: #ff4d2d;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    box-shadow: 0 4px 16px rgba(24, 144, 255, 0.35);
+                    box-shadow: 0 8px 20px rgba(255, 77, 45, 0.32);
 
                     .iconfont {
                         font-size: 22px;
@@ -720,13 +719,13 @@ const deleteNote = () => {
                         margin: 0;
                         font-size: 17px;
                         font-weight: 700;
-                        color: #333;
+                        color: #ffffff;
                     }
 
                     p {
                         margin: 2px 0 0 0;
                         font-size: 11px;
-                        color: #999;
+                        color: #8f9bad;
                     }
                 }
             }
@@ -738,11 +737,11 @@ const deleteNote = () => {
                 gap: 8px;
                 margin: 0 16px 16px;
                 padding: 12px;
-                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
-                border-radius: 12px;
+                background: #ff4d2d;
+                border-radius: 10px;
                 cursor: pointer;
-                transition: all 0.3s;
-                box-shadow: 0 4px 16px rgba(24, 144, 255, 0.3);
+                transition: all 0.22s ease;
+                box-shadow: 0 8px 20px rgba(255, 77, 45, 0.28);
 
                 .iconfont {
                     font-size: 18px;
@@ -756,8 +755,9 @@ const deleteNote = () => {
                 }
 
                 &:hover {
-                    transform: translateY(-2px);
-                    box-shadow: 0 6px 20px rgba(24, 144, 255, 0.4);
+                    background: #ff6042;
+                    transform: translateY(-1px);
+                    box-shadow: 0 10px 24px rgba(255, 77, 45, 0.38);
                 }
             }
 
@@ -773,7 +773,7 @@ const deleteNote = () => {
                 }
 
                 &::-webkit-scrollbar-thumb {
-                    background: rgba(24, 144, 255, 0.2);
+                    background: rgba(255, 255, 255, 0.16);
                     border-radius: 2px;
                 }
 
@@ -784,12 +784,12 @@ const deleteNote = () => {
                     padding: 12px 14px;
                     border-radius: 12px;
                     cursor: pointer;
-                    transition: all 0.25s;
+                    transition: all 0.22s ease;
                     margin-bottom: 6px;
                     border: 1px solid transparent;
 
                     &:hover {
-                        background: rgba(24, 144, 255, 0.06);
+                        background: rgba(255, 255, 255, 0.05);
 
                         .task-more {
                             opacity: 1;
@@ -797,8 +797,8 @@ const deleteNote = () => {
                     }
 
                     &.active {
-                        background: rgba(24, 144, 255, 0.12);
-                        border-color: rgba(24, 144, 255, 0.2);
+                        background: rgba(255, 77, 45, 0.15);
+                        border-color: rgba(255, 77, 45, 0.38);
                     }
 
                     .task-checkbox {
@@ -814,7 +814,7 @@ const deleteNote = () => {
 
                         .task-title {
                             font-size: 13px;
-                            color: #333;
+                            color: #e5e8ee;
                             font-weight: 500;
                             overflow: hidden;
                             text-overflow: ellipsis;
@@ -828,32 +828,32 @@ const deleteNote = () => {
                             width: fit-content;
 
                             &.进行中 {
-                                background: rgba(24, 144, 255, 0.1);
-                                color: #1890ff;
+                                background: rgba(255, 77, 45, 0.18);
+                                color: #ff795e;
                             }
 
                             &.已完成 {
-                                background: rgba(82, 196, 26, 0.1);
-                                color: #52c41a;
+                                background: rgba(0, 229, 160, 0.15);
+                                color: #00e5a0;
                             }
 
                             &.失败 {
-                                background: rgba(255, 78, 78, 0.1);
-                                color: #ff4d4f;
+                                background: rgba(255, 78, 78, 0.15);
+                                color: #ff6b6b;
                             }
                         }
                     }
 
                     .task-more {
                         font-size: 18px;
-                        color: #999;
+                        color: #8f9bad;
                         opacity: 0;
                         transition: opacity 0.2s;
                         cursor: pointer;
                         padding: 4px;
 
                         &:hover {
-                            color: #1890ff;
+                            color: #ff6042;
                         }
                     }
                 }
@@ -933,7 +933,7 @@ const deleteNote = () => {
                 padding: 16px 24px;
                 background: rgba(255, 255, 255, 0.9);
                 backdrop-filter: blur(10px);
-                border-bottom: 1px solid rgba(24, 144, 255, 0.1);
+                border-bottom: 1px solid rgba(255, 77, 45, 0.1);
 
                 .collapse-btn {
                     width: 36px;
@@ -941,11 +941,11 @@ const deleteNote = () => {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                    background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                     border-radius: 10px;
                     cursor: pointer;
                     transition: all 0.3s;
-                    box-shadow: 0 2px 10px rgba(24, 144, 255, 0.3);
+                    box-shadow: 0 2px 10px rgba(255, 77, 45, 0.3);
 
                     .iconfont {
                         font-size: 16px;
@@ -974,7 +974,7 @@ const deleteNote = () => {
                         cursor: pointer;
 
                         &:hover {
-                            color: #1890ff;
+                            color: #ff4d2d;
                         }
                     }
                 }
@@ -990,7 +990,7 @@ const deleteNote = () => {
                 }
 
                 &::-webkit-scrollbar-thumb {
-                    background: rgba(24, 144, 255, 0.2);
+                    background: rgba(255, 77, 45, 0.2);
                     border-radius: 3px;
                 }
             }
@@ -1004,11 +1004,11 @@ const deleteNote = () => {
                 background: rgba(255, 255, 255, 0.9);
                 border-radius: 20px;
                 padding: 48px;
-                border: 2px dashed rgba(24, 144, 255, 0.3);
+                border: 2px dashed rgba(255, 77, 45, 0.3);
                 transition: all 0.3s;
 
                 &:hover {
-                    border-color: #1890ff;
+                    border-color: #ff4d2d;
                     background: rgba(255, 255, 255, 0.95);
                 }
 
@@ -1016,12 +1016,12 @@ const deleteNote = () => {
                     width: 80px;
                     height: 80px;
                     border-radius: 50%;
-                    background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                    background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     margin-bottom: 24px;
-                    box-shadow: 0 8px 30px rgba(24, 144, 255, 0.4);
+                    box-shadow: 0 8px 30px rgba(255, 77, 45, 0.4);
 
                     .iconfont {
                         font-size: 36px;
@@ -1076,12 +1076,12 @@ const deleteNote = () => {
                         background: rgba(255, 255, 255, 0.95);
                         border-radius: 16px;
                         overflow: hidden;
-                        box-shadow: 0 4px 20px rgba(24, 144, 255, 0.08);
-                        border: 1px solid rgba(24, 144, 255, 0.1);
+                        box-shadow: 0 4px 20px rgba(255, 77, 45, 0.08);
+                        border: 1px solid rgba(255, 77, 45, 0.1);
                         transition: all 0.3s;
 
                         &:hover {
-                            box-shadow: 0 8px 30px rgba(24, 144, 255, 0.12);
+                            box-shadow: 0 8px 30px rgba(255, 77, 45, 0.12);
                             transform: translateY(-2px);
                         }
 
@@ -1090,8 +1090,8 @@ const deleteNote = () => {
                             align-items: center;
                             gap: 10px;
                             padding: 16px 20px;
-                            background: linear-gradient(135deg, rgba(24, 144, 255, 0.08) 0%, rgba(105, 192, 255, 0.04) 100%);
-                            border-bottom: 1px solid rgba(24, 144, 255, 0.08);
+                            background: linear-gradient(135deg, rgba(255, 77, 45, 0.08) 0%, rgba(255, 121, 94, 0.04) 100%);
+                            border-bottom: 1px solid rgba(255, 77, 45, 0.08);
 
                             .header-left {
                                 display: flex;
@@ -1101,7 +1101,7 @@ const deleteNote = () => {
 
                             .iconfont {
                                 font-size: 18px;
-                                color: #1890ff;
+                                color: #ff4d2d;
                             }
 
                             > span:not(.header-left span) {
@@ -1138,7 +1138,7 @@ const deleteNote = () => {
                                 width: 24px;
                                 height: 24px;
                                 border-radius: 50%;
-                                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                                background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                                 color: #fff;
                                 font-size: 12px;
                                 font-weight: 600;
@@ -1155,7 +1155,7 @@ const deleteNote = () => {
                                     margin: 0 0 6px 0;
                                     font-size: 14px;
                                     font-weight: 600;
-                                    color: #1890ff;
+                                    color: #ff4d2d;
                                 }
 
                                 p {
@@ -1174,16 +1174,16 @@ const deleteNote = () => {
 
                             .keyword {
                                 padding: 6px 14px;
-                                background: linear-gradient(135deg, rgba(24, 144, 255, 0.1) 0%, rgba(105, 192, 255, 0.05) 100%);
-                                border: 1px solid rgba(24, 144, 255, 0.2);
+                                background: linear-gradient(135deg, rgba(255, 77, 45, 0.1) 0%, rgba(255, 121, 94, 0.05) 100%);
+                                border: 1px solid rgba(255, 77, 45, 0.2);
                                 border-radius: 20px;
                                 font-size: 13px;
-                                color: #1890ff;
+                                color: #ff4d2d;
                                 transition: all 0.3s;
                                 cursor: pointer;
 
                                 &:hover {
-                                    background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                                    background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                                     color: #fff;
                                     border-color: transparent;
                                     transform: translateY(-2px);
@@ -1232,8 +1232,8 @@ const deleteNote = () => {
                                 transition: all 0.3s;
 
                                 &:hover {
-                                    background: rgba(24, 144, 255, 0.1);
-                                    color: #1890ff;
+                                    background: rgba(255, 77, 45, 0.1);
+                                    color: #ff4d2d;
                                 }
                             }
 
@@ -1242,11 +1242,11 @@ const deleteNote = () => {
                                 align-items: center;
                                 gap: 6px;
                                 padding: 8px 16px;
-                                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                                background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                                 border-radius: 20px;
                                 cursor: pointer;
                                 transition: all 0.3s;
-                                box-shadow: 0 4px 16px rgba(24, 144, 255, 0.3);
+                                box-shadow: 0 4px 16px rgba(255, 77, 45, 0.3);
                                 position: relative;
 
                                 .iconfont {
@@ -1268,14 +1268,14 @@ const deleteNote = () => {
 
                                 &:hover {
                                     transform: translateY(-2px);
-                                    box-shadow: 0 6px 20px rgba(24, 144, 255, 0.4);
+                                    box-shadow: 0 6px 20px rgba(255, 77, 45, 0.4);
                                 }
                             }
                         }
 
                         .polish-result {
-                            background: linear-gradient(135deg, rgba(24, 144, 255, 0.08) 0%, rgba(105, 192, 255, 0.04) 100%);
-                            border: 1px solid rgba(24, 144, 255, 0.15);
+                            background: linear-gradient(135deg, rgba(255, 77, 45, 0.08) 0%, rgba(255, 121, 94, 0.04) 100%);
+                            border: 1px solid rgba(255, 77, 45, 0.15);
                             border-radius: 12px;
                             padding: 14px;
                             margin-bottom: 14px;
@@ -1289,7 +1289,7 @@ const deleteNote = () => {
                                 > span:first-child {
                                     font-size: 13px;
                                     font-weight: 600;
-                                    color: #1890ff;
+                                    color: #ff4d2d;
                                 }
 
                                 .polish-actions {
@@ -1299,17 +1299,17 @@ const deleteNote = () => {
                                     button {
                                         padding: 5px 12px;
                                         background: #fff;
-                                        border: 1px solid rgba(24, 144, 255, 0.2);
+                                        border: 1px solid rgba(255, 77, 45, 0.2);
                                         border-radius: 6px;
                                         font-size: 12px;
-                                        color: #1890ff;
+                                        color: #ff4d2d;
                                         cursor: pointer;
                                         transition: all 0.3s;
 
                                         &:hover {
-                                            background: #1890ff;
+                                            background: #ff4d2d;
                                             color: #fff;
-                                            border-color: #1890ff;
+                                            border-color: #ff4d2d;
                                         }
                                     }
                                 }

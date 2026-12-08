@@ -106,26 +106,40 @@ onMounted(async () => {
   justify-content: space-between;
   align-items: center;
   height: 70px;
-  padding: 0 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #f3f4f6;
+  padding: 0 28px;
+  background: #0e131a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   gap: 24px;
+  position: relative;
+  z-index: 15;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   flex-shrink: 0;
-  width: 280px;
+  min-width: 240px;
 }
 
 .page-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #0ea5e9;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #ffffff;
   margin: 0;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-title::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4d2d;
+  box-shadow: 0 0 10px #ff4d2d;
 }
 
 .class-selector-wrapper {
@@ -135,34 +149,34 @@ onMounted(async () => {
 .class-selector {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: 6px 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .class-selector:hover {
-  background: #f1f5f9;
-  border-color: #0ea5e9;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 77, 45, 0.65);
 }
 
 .class-selector.active {
-  background: #e0f2fe;
-  border-color: #0ea5e9;
+  background: rgba(255, 77, 45, 0.14);
+  border-color: #ff4d2d;
 }
 
 .class-name {
-  font-size: 14px;
-  font-weight: 500;
-  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f5f3ee;
 }
 
 .selector-arrow {
   font-size: 10px;
-  color: #64748b;
+  color: #9ba6b7;
   transition: transform 0.2s;
 }
 
@@ -174,11 +188,11 @@ onMounted(async () => {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  min-width: 180px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  min-width: 190px;
+  background: #141b24;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
   z-index: 100;
   overflow: hidden;
 }
@@ -187,34 +201,34 @@ onMounted(async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
+  padding: 11px 16px;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .class-item:hover {
-  background: #f8fafc;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .class-item.selected {
-  background: #e0f2fe;
+  background: rgba(255, 77, 45, 0.16);
 }
 
 .item-name {
-  font-size: 14px;
-  color: #1e293b;
-  font-weight: 500;
+  font-size: 13.5px;
+  color: #f5f3ee;
+  font-weight: 600;
 }
 
 .item-count {
   font-size: 12px;
-  color: #64748b;
+  color: #8f9bad;
 }
 
 .empty-dropdown {
   padding: 16px;
   text-align: center;
-  color: #94a3b8;
+  color: #8f9bad;
   font-size: 13px;
 }
 
@@ -234,28 +248,36 @@ onMounted(async () => {
 }
 
 .global-search {
-  --el-input-border-radius: 20px;
+  --el-input-border-radius: 10px;
 }
 
 .global-search :deep(.el-input__wrapper) {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: none;
   transition: all 0.2s;
 }
 
+.global-search :deep(.el-input__inner) {
+  color: #f5f3ee;
+}
+
+.global-search :deep(.el-input__inner::placeholder) {
+  color: #7d899b;
+}
+
 .global-search :deep(.el-input__wrapper:hover) {
-  border-color: #0ea5e9;
+  border-color: rgba(255, 77, 45, 0.65);
 }
 
 .global-search :deep(.el-input__wrapper.is-focus) {
-  background: #ffffff;
-  border-color: #0ea5e9;
-  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ff4d2d;
+  box-shadow: 0 0 0 2px rgba(255, 77, 45, 0.18);
 }
 
 .global-search :deep(.el-input__prefix) {
-  color: #94a3b8;
+  color: #8f9bad;
 }
 
 .header-right {
@@ -273,9 +295,9 @@ onMounted(async () => {
 
 @media (max-width: 600px) {
   .header-left {
-    width: auto;
+    min-width: auto;
   }
-  
+
   .class-selector-wrapper {
     display: none;
   }

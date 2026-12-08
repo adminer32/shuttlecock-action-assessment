@@ -98,16 +98,16 @@ const selectStudent = (id: number) => {
 }
 
 .student-option.active {
-  background: #f0f9ff;
-  border-color: #0ea5e9;
-  box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.1);
+  background: #fff5f2;
+  border-color: #ff4d2d;
+  box-shadow: 0 4px 6px -1px rgba(255, 77, 45, 0.1);
 }
 
 .student-avatar {
   width: 36px;
   height: 36px;
-  background: #e0f2fe;
-  color: #0ea5e9;
+  background: #fff0ed;
+  color: #ff4d2d;
   border-radius: 50%;
   display: flex;
   align-items: center;

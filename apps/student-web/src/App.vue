@@ -152,19 +152,20 @@ watchEffect(() => {
     .float-btn {
         width: 56px;
         height: 56px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
-        border: none;
+        border-radius: 16px;
+        background: #ff4d2d;
+        border: 1px solid rgba(255, 255, 255, 0.16);
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 20px rgba(24, 144, 255, 0.4);
-        transition: all 0.3s ease;
+        box-shadow: 0 10px 26px rgba(255, 77, 45, 0.38);
+        transition: all 0.25s ease;
 
         &:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 25px rgba(24, 144, 255, 0.5);
+            transform: translateY(-2px);
+            background: #ff6042;
+            box-shadow: 0 14px 32px rgba(255, 77, 45, 0.48);
         }
 
         .iconfont {
@@ -188,8 +189,9 @@ watchEffect(() => {
 
         .dialog-header {
             padding: 16px 20px;
-            background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
-            color: #fff;
+            background: #10151d;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f5f3ee;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -214,14 +216,14 @@ watchEffect(() => {
             flex: 1;
             overflow-y: auto;
             padding: 16px;
-            background: #f5f7fa;
+            background: #f3efe6;
 
             &::-webkit-scrollbar {
                 width: 4px;
             }
 
             &::-webkit-scrollbar-thumb {
-                background: rgba(24, 144, 255, 0.3);
+                background: rgba(255, 77, 45, 0.3);
                 border-radius: 2px;
             }
 
@@ -239,7 +241,7 @@ watchEffect(() => {
                     justify-content: flex-end;
 
                     .text-content {
-                        background: #1890ff;
+                        background: #ff4d2d;
                         color: #fff;
                         border-radius: 16px 4px 16px 16px;
                     }
@@ -284,21 +286,22 @@ watchEffect(() => {
                 font-size: 14px;
 
                 &:focus {
-                    border-color: #1890ff;
+                    border-color: #ff4d2d;
                 }
             }
 
             button {
                 padding: 10px 20px;
-                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                background: #ff4d2d;
                 border: none;
                 border-radius: 20px;
                 color: #fff;
+                font-weight: 600;
                 font-size: 14px;
                 cursor: pointer;
 
                 &:hover {
-                    opacity: 0.9;
+                    background: #ff6042;
                 }
             }
         }

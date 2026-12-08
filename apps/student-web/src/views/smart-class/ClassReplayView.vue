@@ -567,7 +567,7 @@ const cacheCurrentVideoAI = async () => {
                 .video-player-box {
                     border-radius: 16px;
                     background-color: #fff;
-                    box-shadow: 0 4px 24px rgba(24, 144, 255, 0.1);
+                    box-shadow: 0 4px 24px rgba(255, 77, 45, 0.1);
                     overflow: hidden;
 
                     .video-wrapper {
@@ -615,7 +615,7 @@ const cacheCurrentVideoAI = async () => {
 
                                 .progress-filled {
                                     height: 100%;
-                                    background: linear-gradient(90deg, #1890ff, #69c0ff);
+                                    background: linear-gradient(90deg, #ff4d2d, #ff795e);
                                     border-radius: 3px;
                                 }
 
@@ -628,7 +628,7 @@ const cacheCurrentVideoAI = async () => {
                                     height: 16px;
                                     background: white;
                                     border-radius: 50%;
-                                    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.5);
+                                    box-shadow: 0 2px 8px rgba(255, 77, 45, 0.5);
                                     opacity: 0;
                                     transition: opacity 0.2s;
                                 }
@@ -798,7 +798,7 @@ const cacheCurrentVideoAI = async () => {
 
                 .video-info {
                     padding: 16px 20px;
-                    background: linear-gradient(180deg, rgba(24, 144, 255, 0.06) 0%, #fff 100%);
+                    background: linear-gradient(180deg, rgba(255, 77, 45, 0.06) 0%, #fff 100%);
                     border-top: 1px solid #f0f0f0;
 
                     .title-row {
@@ -816,7 +816,7 @@ const cacheCurrentVideoAI = async () => {
                         }
 
                         .collect-btn {
-                            background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                            background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                             border: none;
                             color: white;
                             font-size: 14px;
@@ -828,11 +828,11 @@ const cacheCurrentVideoAI = async () => {
                             display: flex;
                             align-items: center;
                             gap: 6px;
-                            box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+                            box-shadow: 0 4px 12px rgba(255, 77, 45, 0.3);
 
                             &:hover {
                                 transform: translateY(-2px);
-                                box-shadow: 0 6px 16px rgba(24, 144, 255, 0.4);
+                                box-shadow: 0 6px 16px rgba(255, 77, 45, 0.4);
                             }
 
                             &:active {
@@ -884,7 +884,7 @@ const cacheCurrentVideoAI = async () => {
                     justify-content: center;
 
                     .cache-btn {
-                        background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                        background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                         border: none;
                         color: white;
                         font-size: 14px;
@@ -892,11 +892,11 @@ const cacheCurrentVideoAI = async () => {
                         padding: 10px 20px;
                         border-radius: 20px;
                         transition: all 0.3s;
-                        box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+                        box-shadow: 0 4px 12px rgba(255, 77, 45, 0.3);
 
                         &:hover:not(:disabled) {
                             transform: translateY(-2px);
-                            box-shadow: 0 6px 16px rgba(24, 144, 255, 0.4);
+                            box-shadow: 0 6px 16px rgba(255, 77, 45, 0.4);
                         }
 
                         &:disabled {
@@ -1042,7 +1042,7 @@ const cacheCurrentVideoAI = async () => {
             .replay-list-box {
                     border-radius: 16px;
                     background-color: #fff;
-                    box-shadow: 0 4px 24px rgba(24, 144, 255, 0.1);
+                    box-shadow: 0 4px 24px rgba(255, 77, 45, 0.1);
                     overflow: hidden;
 
                     .box-header {
@@ -1103,14 +1103,14 @@ const cacheCurrentVideoAI = async () => {
                             border: 1px solid transparent;
 
                             &:hover {
-                                background: linear-gradient(135deg, rgba(24, 144, 255, 0.04) 0%, rgba(24, 144, 255, 0.08) 100%);
-                                border-color: rgba(24, 144, 255, 0.2);
+                                background: linear-gradient(135deg, rgba(255, 77, 45, 0.04) 0%, rgba(255, 77, 45, 0.08) 100%);
+                                border-color: rgba(255, 77, 45, 0.2);
                             }
 
                             &.selected {
-                                background: linear-gradient(135deg, rgba(24, 144, 255, 0.1) 0%, rgba(24, 144, 255, 0.15) 100%);
-                                border-color: rgba(24, 144, 255, 0.3);
-                                box-shadow: 0 2px 12px rgba(24, 144, 255, 0.15);
+                                background: linear-gradient(135deg, rgba(255, 77, 45, 0.1) 0%, rgba(255, 77, 45, 0.15) 100%);
+                                border-color: rgba(255, 77, 45, 0.3);
+                                box-shadow: 0 2px 12px rgba(255, 77, 45, 0.15);
                             }
 
                             .replay-cover {
@@ -1176,8 +1176,8 @@ const cacheCurrentVideoAI = async () => {
                                         align-items: center;
                                         gap: 4px;
                                         font-size: 12px;
-                                        color: #1890ff;
-                                        background: rgba(24, 144, 255, 0.08);
+                                        color: #ff4d2d;
+                                        background: rgba(255, 77, 45, 0.08);
                                         padding: 3px 8px;
                                         border-radius: 10px;
 

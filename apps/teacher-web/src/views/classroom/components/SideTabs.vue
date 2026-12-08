@@ -199,16 +199,16 @@ function handlePlayVideo(point: KnowledgePoint) {
 }
 
 .side-tabs :deep(.el-tabs__item:hover) {
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .side-tabs :deep(.el-tabs__item.is-active) {
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   font-weight: 600;
 }
 
 .side-tabs :deep(.el-tabs__active-bar) {
-  background: linear-gradient(90deg, var(--primary-blue, #0ea5e9), var(--primary-hover, #0284c7));
+  background: linear-gradient(90deg, var(--primary-blue, #ff4d2d), var(--primary-hover, #df3a1c));
   height: 3px;
   border-radius: 3px 3px 0 0;
 }
@@ -256,13 +256,13 @@ function handlePlayVideo(point: KnowledgePoint) {
 }
 
 .knowledge-item:hover {
-  border-color: var(--primary-blue, #0ea5e9);
-  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.1);
+  border-color: var(--primary-blue, #ff4d2d);
+  box-shadow: 0 2px 8px rgba(255, 77, 45, 0.1);
 }
 
 .knowledge-item.active {
-  border-color: var(--primary-blue, #0ea5e9);
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(14, 165, 233, 0.02) 100%);
+  border-color: var(--primary-blue, #ff4d2d);
+  background: linear-gradient(135deg, rgba(255, 77, 45, 0.05) 0%, rgba(255, 77, 45, 0.02) 100%);
 }
 
 .knowledge-header {
@@ -276,7 +276,7 @@ function handlePlayVideo(point: KnowledgePoint) {
 }
 
 .knowledge-header:hover {
-  background: var(--primary-light, #e0f2fe);
+  background: var(--primary-light, #fff0ed);
 }
 
 .knowledge-info {
@@ -288,7 +288,7 @@ function handlePlayVideo(point: KnowledgePoint) {
 
 .knowledge-order {
   font-weight: 600;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   font-size: 0.95rem;
   min-width: 24px;
 }
@@ -326,9 +326,9 @@ function handlePlayVideo(point: KnowledgePoint) {
 }
 
 .expand-btn:hover {
-  border-color: var(--primary-blue, #0ea5e9);
-  color: var(--primary-blue, #0ea5e9);
-  background: var(--primary-light, #e0f2fe);
+  border-color: var(--primary-blue, #ff4d2d);
+  color: var(--primary-blue, #ff4d2d);
+  background: var(--primary-light, #fff0ed);
 }
 
 .knowledge-content {
@@ -396,9 +396,9 @@ function handlePlayVideo(point: KnowledgePoint) {
 }
 
 .lesson-item.active {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0.06) 100%);
-  border-color: var(--primary-blue, #0ea5e9);
-  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.15);
+  background: linear-gradient(135deg, rgba(255, 77, 45, 0.12) 0%, rgba(255, 77, 45, 0.06) 100%);
+  border-color: var(--primary-blue, #ff4d2d);
+  box-shadow: 0 4px 16px rgba(255, 77, 45, 0.15);
   transform: translateX(4px);
 }
 
@@ -414,12 +414,12 @@ function handlePlayVideo(point: KnowledgePoint) {
 }
 
 .lesson-item:hover .lesson-thumbnail {
-  border-color: var(--primary-blue, #0ea5e9);
+  border-color: var(--primary-blue, #ff4d2d);
 }
 
 .lesson-item.active .lesson-thumbnail {
-  border-color: var(--primary-blue, #0ea5e9);
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+  border-color: var(--primary-blue, #ff4d2d);
+  box-shadow: 0 0 0 3px rgba(255, 77, 45, 0.2);
 }
 
 .lesson-thumbnail img {
@@ -459,7 +459,7 @@ function handlePlayVideo(point: KnowledgePoint) {
 }
 
 .lesson-item.active .lesson-title {
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   font-weight: 600;
 }
 

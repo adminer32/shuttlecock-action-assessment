@@ -1,11 +1,34 @@
 @import "tailwindcss";
 
+:root {
+  --lk-obsidian: #0b0f14;
+  --lk-obsidian-2: #10151d;
+  --lk-obsidian-3: #141b24;
+  --lk-paper: #f3efe6;
+  --lk-paper-soft: #f7f4ed;
+  --lk-vermilion: #ff4d2d;
+  --lk-vermilion-hover: #ff6042;
+  --lk-jade: #00e5a0;
+
+  /* Element Plus 全局主色统一为朱砂羽色 */
+  --el-color-primary: #ff4d2d;
+  --el-color-primary-light-3: #ff7a61;
+  --el-color-primary-light-5: #ff9f8c;
+  --el-color-primary-light-7: #ffc4b8;
+  --el-color-primary-light-8: #ffd9d1;
+  --el-color-primary-light-9: #fff0ed;
+  --el-color-primary-dark-2: #df3a1c;
+}
+
 html, body, #app {
   height: 100%;
   margin: 0;
   padding: 0;
-  /* 白色/浅灰背景为主 */
-  @apply bg-slate-50 text-slate-800;
+  background-color: #f3efe6;
+  color: #14181f;
+  font-family:
+    'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC',
+    system-ui, -apple-system, sans-serif;
 }
 
 /* 隐藏滚动条但保留滚动功能 */

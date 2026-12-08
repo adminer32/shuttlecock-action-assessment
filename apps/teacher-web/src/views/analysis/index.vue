@@ -1072,7 +1072,7 @@ watch(activeView, (newView) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e0f2fe;
+  background: #fff0ed;
   border-radius: 50%;
 }
 
@@ -1238,7 +1238,7 @@ watch(activeView, (newView) => {
 .calendar-header h4 {
   font-size: 1rem;
   font-weight: 500;
-  color: #0ea5e9;
+  color: #ff4d2d;
   margin: 0;
 }
 
@@ -1293,7 +1293,7 @@ watch(activeView, (newView) => {
 
 .analysis-card h3 {
   font-size: 1rem;
-  color: #0ea5e9;
+  color: #ff4d2d;
   margin: 0;
 }
 
@@ -1326,7 +1326,7 @@ watch(activeView, (newView) => {
 
 .distribution-bar {
   height: 100%;
-  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  background: linear-gradient(90deg, #ff4d2d, #ff795e);
   border-radius: 10px;
 }
 
@@ -1364,7 +1364,7 @@ watch(activeView, (newView) => {
 
 .action-bar {
   height: 100%;
-  background: #0ea5e9;
+  background: #ff4d2d;
   border-radius: 10px;
 }
 
@@ -1375,7 +1375,7 @@ watch(activeView, (newView) => {
 }
 
 .ai-suggestions {
-  background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%);
+  background: linear-gradient(135deg, #fff0ed 0%, #ffffff 100%);
   grid-column: span 2;
 }
 
@@ -1407,7 +1407,7 @@ watch(activeView, (newView) => {
   background: #ffffff;
   border-radius: 16px;
   padding: 16px;
-  border-left: 4px solid #0ea5e9;
+  border-left: 4px solid #ff4d2d;
 }
 
 .suggestion-item.high-priority {
@@ -1479,7 +1479,7 @@ watch(activeView, (newView) => {
   content: '•';
   position: absolute;
   left: 4px;
-  color: #0ea5e9;
+  color: #ff4d2d;
 }
 
 .student-selector-card {
@@ -1542,16 +1542,16 @@ watch(activeView, (newView) => {
   }
 
   &.active {
-    background: #dbeafe;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    background: #ffe5df;
+    border-color: #ff4d2d;
+    box-shadow: 0 0 0 3px rgba(255, 77, 45,0.15);
   }
 }
 
 .queue-avatar {
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  background: linear-gradient(135deg, #ff4d2d, #06b6d4);
   color: white;
   border-radius: 50%;
   display: flex;
@@ -1597,7 +1597,7 @@ watch(activeView, (newView) => {
 .student-avatar-mini {
   width: 24px;
   height: 24px;
-  background: #0ea5e9;
+  background: #ff4d2d;
   color: white;
   border-radius: 50%;
   display: inline-flex;
@@ -1623,7 +1623,7 @@ watch(activeView, (newView) => {
 .student-avatar {
   width: 32px;
   height: 32px;
-  background: #0ea5e9;
+  background: #ff4d2d;
   color: white;
   border-radius: 50%;
   display: flex;
@@ -1643,7 +1643,7 @@ watch(activeView, (newView) => {
 }
 
 .student-profile-card {
-  background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%);
+  background: linear-gradient(135deg, #fff0ed 0%, #ffffff 100%);
   border-radius: 16px;
   padding: 24px;
   display: flex;
@@ -1655,7 +1655,7 @@ watch(activeView, (newView) => {
 .student-avatar-large {
   width: 80px;
   height: 80px;
-  background: #0ea5e9;
+  background: #ff4d2d;
   color: white;
   border-radius: 50%;
   display: flex;
@@ -1686,8 +1686,8 @@ watch(activeView, (newView) => {
 }
 
 .badge {
-  background: #e0f2fe;
-  color: #0ea5e9;
+  background: #fff0ed;
+  color: #ff4d2d;
   padding: 4px 12px;
   border-radius: 30px;
   font-size: 0.8rem;
@@ -1702,12 +1702,12 @@ watch(activeView, (newView) => {
   color: #16a34a;
 }
 .badge.info {
-  background: #e0f2fe;
+  background: #fff0ed;
   color: #0369a1;
 }
 
 .body-analysis-btn {
-  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  background: linear-gradient(135deg, #fff0ed 0%, #bae6fd 100%);
   color: #0369a1;
   border: 1px solid #7dd3fc;
   padding: 6px 14px;
@@ -1724,7 +1724,7 @@ watch(activeView, (newView) => {
 .body-analysis-btn:hover {
   background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+  box-shadow: 0 4px 12px rgba(255, 77, 45, 0.25);
 }
 
 .body-analysis-btn svg {
@@ -1761,7 +1761,7 @@ watch(activeView, (newView) => {
 
 .action-score {
   font-weight: 600;
-  color: #0ea5e9;
+  color: #ff4d2d;
   font-size: 0.9rem;
 }
 
@@ -1826,7 +1826,7 @@ watch(activeView, (newView) => {
 }
 
 .checkin-summary-text strong {
-  color: #0ea5e9;
+  color: #ff4d2d;
 }
 
 .checkin-calendar.personal {

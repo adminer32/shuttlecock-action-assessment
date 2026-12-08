@@ -162,12 +162,12 @@ const formatTime = (date: Date) => {
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: #1890ff;
+    background: #ff4d2d;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 20px rgba(24, 144, 255, 0.4);
+    box-shadow: 0 4px 20px rgba(255, 77, 45, 0.4);
     transition: transform 0.3s ease;
 
     &:hover {
@@ -191,7 +191,7 @@ const formatTime = (date: Date) => {
         width: 100%;
         height: 100%;
         border-radius: 50%;
-        background: #1890ff;
+        background: #ff4d2d;
         animation: pulse-ring 2s infinite;
     }
 }
@@ -213,7 +213,7 @@ const formatTime = (date: Date) => {
     align-items: center;
     justify-content: space-between;
     padding: 16px;
-    background: #1890ff;
+    background: #ff4d2d;
 
     .header-info {
         display: flex;
@@ -336,7 +336,7 @@ const formatTime = (date: Date) => {
         align-items: flex-end;
 
         .msg-bubble {
-            background: #1890ff;
+            background: #ff4d2d;
             color: white;
             border-radius: 12px 12px 4px 12px;
         }
@@ -385,7 +385,7 @@ const formatTime = (date: Date) => {
         transition: border-color 0.2s;
 
         &:focus {
-            border-color: #1890ff;
+            border-color: #ff4d2d;
         }
 
         &:disabled {
@@ -399,7 +399,7 @@ const formatTime = (date: Date) => {
         height: 40px;
         border: none;
         border-radius: 50%;
-        background: #1890ff;
+        background: #ff4d2d;
         color: white;
         cursor: pointer;
         display: flex;

@@ -35,7 +35,7 @@ onMounted(async () => {
 .app-layout {
   height: 100vh;
   width: 100%;
-  background-color: #f8fafc;
+  background-color: #f3efe6;
 }
 
 .main-container {
@@ -43,7 +43,7 @@ onMounted(async () => {
   flex-direction: column;
   flex: 1;
   overflow: hidden;
-  background-color: rgba(248, 250, 252, 0.5);
+  background-color: #f3efe6;
   position: relative;
 }
 
@@ -51,13 +51,11 @@ onMounted(async () => {
   position: absolute;
   top: 0;
   right: 0;
-  width: 600px;
-  height: 400px;
-  background-color: rgba(219, 234, 254, 0.5);
+  width: 560px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255, 77, 45, 0.08) 0%, transparent 72%);
   border-radius: 50%;
-  mix-blend-mode: multiply;
-  filter: blur(100px);
-  opacity: 0.6;
+  filter: blur(60px);
   pointer-events: none;
 }
 </style>

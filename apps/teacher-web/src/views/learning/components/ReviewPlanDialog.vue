@@ -186,7 +186,7 @@ const handleClose = () => {
 
 .task-index {
   font-weight: 600;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .task-content {

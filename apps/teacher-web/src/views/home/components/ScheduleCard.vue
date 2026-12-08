@@ -395,8 +395,8 @@ const handleAddCourse = () => {
 }
 
 .schedule-cell.selected {
-  background: #e0f2fe;
-  border: 2px solid #0ea5e9;
+  background: #fff0ed;
+  border: 2px solid #ff4d2d;
 }
 
 .schedule-cell.has-course {
@@ -425,7 +425,7 @@ const handleAddCourse = () => {
 }
 
 .course-color-2 {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  background: linear-gradient(135deg, #ffe5df 0%, #bfdbfe 100%);
   color: #1e40af;
 }
 

@@ -243,7 +243,7 @@ function changeWeek(delta: number) {
 .week-label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   min-width: 180px;
   text-align: center;
 }
@@ -288,7 +288,7 @@ function changeWeek(delta: number) {
 }
 
 .plan-goal {
-  background: var(--primary-light, #e0f2fe);
+  background: var(--primary-light, #fff0ed);
   padding: 12px 16px;
   border-radius: 16px;
   margin-bottom: 20px;
@@ -302,7 +302,7 @@ function changeWeek(delta: number) {
 
 .plan-goal-text {
   font-weight: 600;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .plan-tasks {
@@ -347,7 +347,7 @@ function changeWeek(delta: number) {
 
 .task-duration {
   font-size: 0.75rem;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   margin-top: 2px;
 }
 
@@ -367,7 +367,7 @@ function changeWeek(delta: number) {
 .task-progress-text {
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .plan-progress {

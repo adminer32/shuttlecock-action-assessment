@@ -266,20 +266,20 @@ watch(isTree, () => {
     }
 
     &::-webkit-scrollbar-thumb {
-        background: rgba(24, 144, 255, 0.3);
+        background: rgba(255, 77, 45, 0.3);
         border-radius: 2px;
     }
 
     .info-card {
         background: #fff;
         border-radius: 16px;
-        box-shadow: 0 4px 20px rgba(24, 144, 255, 0.08);
-        border: 1px solid rgba(24, 144, 255, 0.08);
+        box-shadow: 0 4px 20px rgba(255, 77, 45, 0.08);
+        border: 1px solid rgba(255, 77, 45, 0.08);
         overflow: hidden;
 
         .card-header {
             padding: 14px 18px;
-            background: linear-gradient(180deg, rgba(24, 144, 255, 0.06) 0%, #fff 100%);
+            background: linear-gradient(180deg, rgba(255, 77, 45, 0.06) 0%, #fff 100%);
             border-bottom: 1px solid #f0f0f0;
             display: flex;
             align-items: center;
@@ -287,7 +287,7 @@ watch(isTree, () => {
 
             .iconfont {
                 font-size: 18px;
-                color: #1890ff;
+                color: #ff4d2d;
             }
 
             span {
@@ -315,7 +315,7 @@ watch(isTree, () => {
             .summary-num {
                 width: 24px;
                 height: 24px;
-                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                 color: #fff;
                 border-radius: 50%;
                 display: flex;
@@ -354,11 +354,11 @@ watch(isTree, () => {
 
             .keyword {
                 padding: 6px 14px;
-                background: linear-gradient(135deg, rgba(24, 144, 255, 0.1) 0%, rgba(105, 192, 255, 0.1) 100%);
-                border: 1px solid rgba(24, 144, 255, 0.2);
+                background: linear-gradient(135deg, rgba(255, 77, 45, 0.1) 0%, rgba(255, 121, 94, 0.1) 100%);
+                border: 1px solid rgba(255, 77, 45, 0.2);
                 border-radius: 20px;
                 font-size: 13px;
-                color: #1890ff;
+                color: #ff4d2d;
             }
         }
     }

@@ -3,6 +3,7 @@ import { message } from 'ant-design-vue';
 import { updateAvatarApi } from '@/api/user/updateAvatarApi';
 import { saveUserInfoApi } from '@/api/user/saveUserInfoApi';
 import { getUserInfoApi } from '@/api/user/getUserInfoApi';
+import defaultAvatar from '@/assets/home-view/avatar.svg';
 
 export interface User {
     userId: string; //
@@ -19,7 +20,7 @@ export const useUserStore = defineStore('useUserStore', {
         return {
             myInfo: {
                 userId: '',
-                avatar: '/src/assets/avatar.svg',
+                avatar: defaultAvatar,
                 name: '请登陆',
                 username: '请登陆',
                 telephone: '',

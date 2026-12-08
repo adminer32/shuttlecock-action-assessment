@@ -1,4 +1,5 @@
 import type { Result } from '@/types/globel';
+import defaultAvatar from '@/assets/home-view/avatar.svg';
 
 interface User {
     userId: string; //
@@ -32,7 +33,7 @@ export const getUserInfoApi = async (): Promise<Result<User>> => {
                 message: '获取成功',
                 data: {
                     userId: String(result.data.id),
-                    avatar: result.data.avatar || '/src/assets/avatar.svg',
+                    avatar: result.data.avatar || defaultAvatar,
                     name: result.data.real_name || result.data.username,
                     username: result.data.username,
                     code: result.data.student_id || '',

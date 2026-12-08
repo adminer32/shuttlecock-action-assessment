@@ -1,270 +1,291 @@
 <script lang="ts" setup>
+import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
+import { useRouter } from 'vue-router';
+import * as echarts from 'echarts';
 import Header from '@/views/header/Header.vue';
-import Footer from '@/views/home/components/Footer.vue';
-import ContentSection from '@/views/home/components/ContentSection.vue';
-import { onMounted, onUnmounted, reactive, ref, useTemplateRef } from 'vue';
-import Text from '@/components/common/Text.vue';
-import CourseCenter from '@/views/home/components/ThreeBoxContainer/CourseCenter.vue';
-import QuestionsAndAnswers from '@/views/home/components/QuestionsAndAnswers.vue';
-import MotionDemo from '@/views/home/components/ThreeBoxContainer/MotionDemo.vue';
-import MotionAnalysis from '@/views/home/components/ThreeBoxContainer/MotionAnalysis.vue';
 import WebsiteIntroduction from '@/views/home/components/WebsiteIntroduction.vue';
+import ContentSection from '@/views/home/components/ContentSection.vue';
+import QuestionsAndAnswers from '@/views/home/components/QuestionsAndAnswers.vue';
+import Footer from '@/views/home/components/Footer.vue';
 
-
+const router = useRouter();
 const homeRef = useTemplateRef<HTMLElement>('home-view');
+const modulesRef = useTemplateRef<HTMLElement>('modules-section');
+const radarRef = useTemplateRef<HTMLElement>('radar-chart');
 
-const keyFrames: {
-    transform: string;
-}[] = [];
-
-const maxX = 496; // 单位px
-
-function fn(x: number) {
-    // 抛物线
-    return (-600 / 61504) * (x - 248) ** 2 + 600;
-}
-
-const createKeyFrames = () => {
-    function i2x(i: number) {
-        return maxX - (i * maxX) / 100;
-    }
-
-    function deg2Rad(deg: number) {
-        return (deg * Math.PI) / 180;
-    }
-
-    for (let i = 0; i < 101; i++) {
-        const x1 = i2x(i);
-        const x2 = i2x(i + 1);
-        const y1 = fn(x1);
-        const y2 = fn(x2);
-        const r = Math.atan((y2 - y1) / (x1 - x2));
-        keyFrames.push({
-            transform: `translateX(${i2x(i)}px) translateY(${fn(i2x(i)) * -1}px) rotate(${r + deg2Rad(90)}rad)`,
-        });
-    }
-};
-
-const playShuttlecockMotion = () => {
-    const shuttlecock = homeRef.value!.querySelector(
-        '.home-view-shuttlecock',
-    ) as HTMLElement;
-    createKeyFrames();
-    // 创建动画
-    const animation = shuttlecock.animate(keyFrames, {
-        duration: 2000,
-        easing: 'cubic-bezier(0.20, 0.50, 0.82, 0.29)',
-    });
-    animation.play();
-    animation.onfinish = () => {
-        shuttlecock.style.transform = keyFrames[keyFrames.length - 1].transform;
-    };
-};
-let boxHeight = 0;
-
-onMounted(() => {
-    playShuttlecockMotion(); // 播放毽子动画
-    const box = homeRef.value?.querySelector('.box') as HTMLElement;
-    boxHeight = box.offsetHeight;
-    // 确保页面刷新时停留在WebsiteIntroduction组件
-    isShowWebsiteIntroduction.value = true;
-    homeRef.value?.scrollTo({
-        top: 0,
-        behavior: 'auto'
-    });
-    // 添加滚动事件监听，防止用户在WebsiteIntroduction组件显示时滚动
-    homeRef.value?.addEventListener('wheel', handleScroll, { passive: false });
-    homeRef.value?.addEventListener('touchmove', handleScroll, { passive: false });
-});
-
-onUnmounted(() => {
-    // 移除滚动事件监听
-    homeRef.value?.removeEventListener('wheel', handleScroll);
-    homeRef.value?.removeEventListener('touchmove', handleScroll);
-});
-
-const b1 = reactive({
-    scale: 0,
-    rotate: 0,
-});
-
-const b2 = reactive({
-    scale: 0,
-    translateY: 0,
-    rotate: 0,
-});
-
-const b3 = reactive({
-    scale: 0,
-    translateY: 0,
-    rotate: 0,
-});
-
-const handleScroll = (e: Event) => {
-    if (isShowWebsiteIntroduction.value) {
-        // 当WebsiteIntroduction组件显示时，检查滚动方向
-        const wheelEvent = e as WheelEvent;
-        if (wheelEvent.deltaY > 0) {
-            // 向下滚动，触发下拉按钮功能
-            scrollToCarousel();
-        }
-        // 阻止默认滚动行为
-        e.preventDefault();
-        homeRef.value?.scrollTo({
-            top: 0,
-            behavior: 'auto'
-        });
-    }
-};
+const showBackToTop = ref(false);
 
 const onScroll = () => {
-    if (!isShowWebsiteIntroduction.value) {
-        let scrollTop = homeRef.value?.scrollTop!;
-
-        // ———————————————————————— b1 ———————————————————————————
-        b1.scale = 0.9 + (scrollTop - 500) / 4000;
-        if (b1.scale >= 1) {
-            b1.scale = 1;
-        }
-        b1.rotate = -7 + (scrollTop - 450) / 67;
-        if (b1.rotate >= 0) {
-            b1.rotate = 0;
-        }
-        // ———————————————————————————————————————————————————————
-
-        // ———————————————————————— b2 ———————————————————————————
-        function b2fn(x: number) {
-            if (x <= 0) return 0;
-            return x ** 2;
-        }
-
-        b2.scale = 0.9 + b2fn(scrollTop - 750) / 80000;
-        if (b2.scale >= 1) {
-            b2.scale = 1;
-        }
-
-        b2.translateY = -boxHeight + b2fn(scrollTop - 470) / 300; //  -80
-        if (b2.translateY >= 0) {
-            b2.translateY = 0;
-        }
-        b2.rotate = 7 - (scrollTop - 670) / 50; //  7
-        if (b2.rotate <= 0) {
-            b2.rotate = 0;
-        }
-        if (b2.rotate >= 7) {
-            b2.rotate = 7;
-        }
-        // ———————————————————————————————————————————————————————
-
-        // ———————————————————————— b3 ———————————————————————————
-        b3.scale = 0.9 + (scrollTop - 650) / 10000;
-        if (b3.scale >= 1) {
-            b3.scale = 1;
-        }
-
-        function b3fn(x: number) {
-            if (x <= 0) return 0;
-            if (x <= 20) {
-                return x ** 2;
-            } else {
-                return (x - 10) ** 2 + x ** 2;
-            }
-        }
-
-        b3.translateY = -boxHeight * 2 + b3fn(scrollTop - 450) / 800; //  -160
-        if (b3.translateY >= 0) {
-            b3.translateY = 0;
-        }
-        b3.rotate = -5 + (scrollTop - 716) / 150; // -5
-        if (b3.rotate >= 0) {
-            b3.rotate = 0;
-        }
-        if (b3.rotate <= -5) {
-            b3.rotate = -5;
-        }
-        // ———————————————————————————————————————————————————————
-    }
+    const top = homeRef.value?.scrollTop ?? 0;
+    showBackToTop.value = top > 420;
 };
-const isShowWebsiteIntroduction = ref(true);
-const scrollToCarousel = () => {
-    const carousel = homeRef.value?.querySelector('.carousel');
-    carousel &&
-        carousel.scrollIntoView({
-            behavior: 'smooth',
-            block: 'end',
-        });
 
-    setTimeout(() => {
-        isShowWebsiteIntroduction.value = false;
-    }, 800);
+const scrollToModules = () => {
+    modulesRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
 const backToTop = () => {
-    isShowWebsiteIntroduction.value = true;
-    homeRef.value?.scrollTo({
-        top: 0,
-        behavior: 'smooth',
+    homeRef.value?.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+let radarChart: echarts.ECharts | null = null;
+let radarTimer: ReturnType<typeof setInterval> | null = null;
+let radarResizeObserver: ResizeObserver | null = null;
+
+const radarSnapshots = [
+    [86, 91, 88, 84],
+    [92, 85, 90, 89],
+    [88, 93, 84, 91],
+];
+let snapshotIdx = 0;
+
+const renderRadar = () => {
+    if (!radarChart) return;
+    const vals = radarSnapshots[snapshotIdx % radarSnapshots.length];
+    snapshotIdx++;
+
+    radarChart.setOption({
+        backgroundColor: 'transparent',
+        radar: {
+            indicator: [
+                { name: '髋关节', max: 100 },
+                { name: '膝关节', max: 100 },
+                { name: '踝关节', max: 100 },
+                { name: '抬脚高度', max: 100 },
+            ],
+            center: ['50%', '52%'],
+            radius: '68%',
+            splitNumber: 4,
+            axisName: {
+                color: '#c8d0dc',
+                fontSize: 12,
+                fontWeight: 600,
+            },
+            axisLine: {
+                lineStyle: { color: 'rgba(255,255,255,0.14)' },
+            },
+            splitLine: {
+                lineStyle: { color: 'rgba(255,255,255,0.1)' },
+            },
+            splitArea: {
+                areaStyle: {
+                    color: ['rgba(255,255,255,0.02)', 'rgba(255,255,255,0.04)'],
+                },
+            },
+        },
+        series: [
+            {
+                type: 'radar',
+                data: [
+                    {
+                        value: [95, 95, 94, 93],
+                        name: '标准范式',
+                        lineStyle: {
+                            width: 1.5,
+                            type: 'dashed',
+                            color: '#00e5a0',
+                        },
+                        itemStyle: { color: '#00e5a0' },
+                        symbolSize: 4,
+                    },
+                    {
+                        value: vals,
+                        name: '实时评估',
+                        areaStyle: {
+                            color: 'rgba(255, 77, 45, 0.28)',
+                        },
+                        lineStyle: {
+                            width: 2.2,
+                            color: '#ff4d2d',
+                        },
+                        itemStyle: { color: '#ff4d2d' },
+                        symbolSize: 6,
+                    },
+                ],
+            },
+        ],
     });
 };
+
+onMounted(() => {
+    if (radarRef.value) {
+        radarChart = echarts.init(radarRef.value);
+        renderRadar();
+        radarTimer = setInterval(renderRadar, 2600);
+        radarResizeObserver = new ResizeObserver(() => {
+            radarChart?.resize();
+        });
+        radarResizeObserver.observe(radarRef.value);
+    }
+});
+
+onUnmounted(() => {
+    if (radarTimer) clearInterval(radarTimer);
+    radarResizeObserver?.disconnect();
+    radarChart?.dispose();
+    radarChart = null;
+});
 </script>
 
 <template>
     <div class="home-view" ref="home-view" @scroll="onScroll">
         <Header />
-        <div class="home-view-shuttlecock" v-drag>
-            <div class="shuttlecock" />
-        </div>
-        <WebsiteIntroduction
-            @scrollToBottom="scrollToCarousel"
-            v-show="isShowWebsiteIntroduction"
-        />
 
-        <div
+        <WebsiteIntroduction @scrollToModules="scrollToModules" />
+
+        <!-- 核心功能 Bento 矩阵 -->
+        <section class="bento-section" ref="modules-section">
+            <div class="bento-bg-aura" aria-hidden="true"></div>
+            <div class="bento-bg-dots" aria-hidden="true"></div>
+            <div class="bento-container">
+                <header class="bento-header">
+                    <div>
+                        <span class="bento-kicker">PLATFORM WORKSPACE · 四维智训矩阵</span>
+                        <h2>从标准动作拆解到量化评分，全链路直达</h2>
+                    </div>
+                    <p>
+                        点击任意功能模块即可进入对应工作台，数据与学习记录自动同步。
+                    </p>
+                </header>
+
+                <div class="bento-grid">
+                    <!-- 01 主卡片：AI 动作评估（含实时 ECharts 雷达） -->
+                    <article
+                        class="bento-card card-featured"
+                        @click="router.push({ name: 'motionAssessmentView' })"
+                    >
+                        <div class="featured-left">
+                            <div class="card-top">
+                                <span class="card-index">01</span>
+                                <span class="card-pill pill-hot">AI BIOMECHANICS</span>
+                            </div>
+                            <h3>AI 动作评估与体质分析</h3>
+                            <div class="feature-tags">
+                                <span>关键点姿态追踪</span>
+                                <span>髋 / 膝 / 踝发力拆解</span>
+                                <span>多维评分雷达</span>
+                                <span>体质成分可视化</span>
+                            </div>
+                            <span class="card-cta">
+                                立即进入评估中心 <i>→</i>
+                            </span>
+                        </div>
+                        <div class="featured-right">
+                            <div class="radar-legend">
+                                <span><i class="dot-vermilion"></i>实时评估</span>
+                                <span><i class="dot-jade"></i>标准范式</span>
+                            </div>
+                            <div ref="radar-chart" class="radar-canvas"></div>
+                        </div>
+                    </article>
+
+                    <!-- 02 智慧课堂 -->
+                    <article
+                        class="bento-card card-light"
+                        @click="router.push({ name: 'SmartClassView' })"
+                    >
+                        <div class="card-top">
+                            <span class="card-index">02</span>
+                            <span class="card-pill">SMART CLASSROOM</span>
+                        </div>
+                        <h3>智慧课堂 · 课程与回放</h3>
+                        <p>
+                            覆盖基础入门到综合对抗的课程树，支持课堂回放、进度续播与 AI 课堂要点分析。
+                        </p>
+                        <div class="mini-list">
+                            <span>课程中心</span>
+                            <span>课堂回放</span>
+                            <span>AI 课堂讲解</span>
+                        </div>
+                        <span class="card-cta dark">进入智慧课堂 <i>→</i></span>
+                    </article>
+
+                    <!-- 03 AI 学习伴侣 -->
+                    <article
+                        class="bento-card card-light"
+                        @click="router.push({ name: 'aiLearnFriendView' })"
+                    >
+                        <div class="card-top">
+                            <span class="card-index">03</span>
+                            <span class="card-pill">AI COMPANION</span>
+                        </div>
+                        <h3>AI 学习伴侣</h3>
+                        <p>
+                            流式对话实时答疑，支持上传训练音视频自动转写、提炼关键词并一键润色学习笔记。
+                        </p>
+                        <div class="ai-preview-chip">
+                            <span class="chip-prompt">Q: 盘踢时如何避免球路偏斜？</span>
+                            <span class="chip-status">DeepSeek 流式响应</span>
+                        </div>
+                        <span class="card-cta dark">启动 AI 伴侣 <i>→</i></span>
+                    </article>
+
+                    <!-- 04 3D 动作示范 -->
+                    <article
+                        class="bento-card card-ink"
+                        @click="router.push({ name: 'motionDemoView' })"
+                    >
+                        <div class="card-top">
+                            <span class="card-index">04</span>
+                            <span class="card-pill pill-jade">3D MOTION DEMO</span>
+                        </div>
+                        <h3>3D 大师动作示范</h3>
+                        <div class="ink-tags">
+                            <span>360° 自由视角</span>
+                            <span>逐帧慢放</span>
+                            <span>骨骼透视</span>
+                        </div>
+                        <div class="skeleton-strip" aria-hidden="true">
+                            <svg viewBox="0 0 220 56">
+                                <line x1="12" y1="48" x2="208" y2="48" stroke="rgba(255,255,255,0.14)" />
+                                <polyline points="42,18 52,30 46,46" fill="none" stroke="#00e5a0" stroke-width="2" />
+                                <polyline points="52,30 68,36 82,24" fill="none" stroke="#ff4d2d" stroke-width="2.2" />
+                                <circle cx="42" cy="13" r="4" fill="#f5f3ee" />
+                                <circle cx="82" cy="24" r="3.5" fill="#ff4d2d" />
+                                <path class="mini-arc-flow" d="M 88 22 Q 135 2 184 26" fill="none" stroke="#ff6b4a" stroke-width="1.6" stroke-dasharray="4 3" />
+                                <circle cx="184" cy="26" r="4" fill="#00e5a0" />
+                            </svg>
+                        </div>
+                        <span class="card-cta">进入 3D 示范 <i>→</i></span>
+                    </article>
+
+                    <!-- 05 个人运动主页 -->
+                    <article
+                        class="bento-card card-accent-paper"
+                        @click="router.push({ name: 'personalHomepageView' })"
+                    >
+                        <div class="card-top">
+                            <span class="card-index">05</span>
+                            <span class="card-pill">PROFILE &amp; SCHEDULE</span>
+                        </div>
+                        <h3>个人运动主页</h3>
+                        <p>
+                            统一管理训练打卡、周成长趋势曲线、日程安排与个人档案，清晰追踪每一次进步。
+                        </p>
+                        <span class="card-cta dark">查看个人主页 <i>→</i></span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 毽球文化与百科杂志区 -->
+        <ContentSection />
+
+        <!-- 动作分类与 ECharts 知识树 -->
+        <QuestionsAndAnswers />
+
+        <!-- 页脚 -->
+        <Footer />
+
+        <!-- 返回顶部 -->
+        <button
+            class="back-to-top-btn"
+            :class="{ show: showBackToTop }"
+            aria-label="返回顶部"
             @click="backToTop"
-            class="back-to-top-btn iconfont icon-top"
-            :class="{ show: !isShowWebsiteIntroduction }"
-        />
-        <ContentSection  />
-
-        <div class="title" v-slide-in>
-            翎翼毽球是你网页上的专属踢毽伙伴
-            <p>
-                提供基础课程、综合提升、动作分解演示和AI动作分析，助你从入门到精通，随时踢出精彩每一刻！
-            </p>
-        </div>
-        <div class="box-container" v-slide-in>
-            <!--                基础入门    -->
-            <CourseCenter
-                class="box"
-                :style="{
-                    transform: `rotate(${b1.rotate}deg) scale(${b1.scale})`,
-                }"
-            />
-            <MotionDemo
-                class="box"
-                :style="{
-                    transform: `rotate(${b2.rotate}deg) scale(${b2.scale}) translateY(${b2.translateY}px)`,
-                }"
-            />
-            <MotionAnalysis
-                class="box"
-                :style="{
-                    transform: `rotate(${b3.rotate}deg) scale(${b3.scale}) translateY(${b3.translateY}px)`,
-                }"
-            />
-        </div>
-
-        <div class="title" v-slide-in>
-            我们可以协助您训练
-            <p>
-                <Text>
-                    单击一下就能启动AI学习伴侣，智能问答为你排忧解难。毽球基本动作分为哪几大类？
-                </Text>
-            </p>
-        </div>
-
-        <QuestionsAndAnswers v-slide-in />
-        <Footer v-slide-in />
+        >
+            ↑
+        </button>
     </div>
 </template>
 
@@ -275,145 +296,481 @@ const backToTop = () => {
     overflow-y: auto;
     overflow-x: hidden;
     scroll-behavior: smooth;
-    background: linear-gradient(45deg, #e2fff8, #dadfff);
+    background: #0b0f14;
+    font-family:
+        'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC',
+        system-ui, -apple-system, sans-serif;
 
-    @keyframes slide-in {
-        from {
-            transform: translateY(100%);
-            opacity: 0;
-        }
-        to {
-            transform: translateY(0);
-            opacity: 1;
-        }
-    }
+    .bento-section {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        background: #f3efe6;
+        color: #14181f;
+        padding: 88px 56px;
 
-    .container-with-scrollbar {
-        flex: 1;
+        .bento-bg-aura {
+            position: absolute;
+            top: -160px;
+            right: -120px;
+            width: 560px;
+            height: 560px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(255, 77, 45, 0.085) 0%,
+                rgba(0, 229, 160, 0.03) 48%,
+                transparent 72%
+            );
+            pointer-events: none;
+            animation: paperAuraFloat 18s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        .bento-bg-dots {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(20, 24, 31, 0.065) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 60%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .bento-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1380px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .bento-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            flex-wrap: wrap;
+
+            .bento-kicker {
+                display: inline-block;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.16em;
+                color: #ff4d2d;
+                margin-bottom: 10px;
+            }
+
+            h2 {
+                margin: 0;
+                font-size: clamp(28px, 3vw, 42px);
+                font-weight: 800;
+                color: #11151c;
+                line-height: 1.2;
+            }
+
+            p {
+                margin: 0;
+                max-width: 380px;
+                font-size: 14.5px;
+                line-height: 1.7;
+                color: #5b6472;
+            }
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .bento-card {
+            border-radius: 20px;
+            padding: 28px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition:
+                transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+
+            &:hover {
+                transform: translateY(-4px);
+
+                .card-cta i {
+                    transform: translateX(4px);
+                }
+            }
+
+            .card-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 18px;
+
+                .card-index {
+                    font-family: 'DIN Alternate', ui-monospace, monospace;
+                    font-size: 22px;
+                    font-weight: 700;
+                    color: #ff4d2d;
+                }
+
+                .card-pill {
+                    padding: 4px 10px;
+                    border-radius: 999px;
+                    font-family: ui-monospace, monospace;
+                    font-size: 10.5px;
+                    font-weight: 700;
+                    letter-spacing: 0.1em;
+                    background: rgba(20, 24, 31, 0.07);
+                    color: #495362;
+
+                    &.pill-hot {
+                        background: rgba(255, 77, 45, 0.18);
+                        color: #ff795e;
+                    }
+
+                    &.pill-jade {
+                        background: rgba(0, 229, 160, 0.14);
+                        color: #00e5a0;
+                    }
+                }
+            }
+
+            h3 {
+                margin: 0 0 10px;
+                font-size: 22px;
+                font-weight: 800;
+                line-height: 1.3;
+            }
+
+            p {
+                margin: 0 0 20px;
+                font-size: 14px;
+                line-height: 1.75;
+            }
+
+            .card-cta {
+                margin-top: auto;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 14px;
+                font-weight: 700;
+                color: #ff6042;
+
+                i {
+                    font-style: normal;
+                    transition: transform 0.2s ease;
+                }
+
+                &.dark {
+                    color: #14181f;
+                }
+            }
+        }
+
+        .card-featured {
+            grid-column: span 8;
+            background: linear-gradient(145deg, #121822 0%, #0b0f14 100%);
+            color: #f5f3ee;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.95fr);
+            gap: 24px;
+            align-items: center;
+            box-shadow: 0 22px 46px rgba(11, 15, 20, 0.18);
+
+            &:hover {
+                border-color: rgba(255, 77, 45, 0.6);
+                box-shadow: 0 26px 54px rgba(11, 15, 20, 0.28);
+            }
+
+            .featured-left {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+
+                h3 {
+                    color: #ffffff;
+                    font-size: 26px;
+                    margin-bottom: 18px;
+                }
+            }
+
+            .feature-tags {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                margin-bottom: 24px;
+
+                span {
+                    padding: 9px 12px;
+                    border-radius: 8px;
+                    background: rgba(255, 255, 255, 0.055);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #d6dde8;
+                }
+            }
+
+            .featured-right {
+                height: 100%;
+                min-height: 250px;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                padding: 12px;
+                display: flex;
+                flex-direction: column;
+
+                .radar-legend {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 14px;
+                    font-size: 11.5px;
+                    color: #9ba6b7;
+
+                    span {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                    }
+
+                    .dot-vermilion {
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: #ff4d2d;
+                    }
+
+                    .dot-jade {
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: #00e5a0;
+                    }
+                }
+
+                .radar-canvas {
+                    flex: 1;
+                    width: 100%;
+                    min-height: 220px;
+                }
+            }
+        }
+
+        .card-light {
+            grid-column: span 4;
+            background: #ffffff;
+            color: #14181f;
+            border: 1px solid rgba(20, 24, 31, 0.12);
+
+            &:hover {
+                border-color: #14181f;
+                box-shadow: 0 18px 36px rgba(20, 24, 31, 0.08);
+            }
+
+            p {
+                color: #5b6472;
+            }
+
+            .mini-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 20px;
+
+                span {
+                    padding: 5px 10px;
+                    border-radius: 6px;
+                    background: #f3efe6;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: #2f3640;
+                }
+            }
+
+            .ai-preview-chip {
+                margin-bottom: 20px;
+                padding: 12px 14px;
+                border-radius: 10px;
+                background: #f7f4ed;
+                border: 1px dashed rgba(20, 24, 31, 0.18);
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+
+                .chip-prompt {
+                    font-size: 12.5px;
+                    font-weight: 600;
+                    color: #14181f;
+                }
+
+                .chip-status {
+                    font-size: 11.5px;
+                    color: #ff4d2d;
+                    font-weight: 600;
+                }
+            }
+        }
+
+        .card-ink {
+            grid-column: span 4;
+            background: #141b24;
+            color: #f5f3ee;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            &:hover {
+                border-color: rgba(0, 229, 160, 0.55);
+                box-shadow: 0 20px 42px rgba(11, 15, 20, 0.22);
+            }
+
+            h3 {
+                color: #ffffff;
+                margin-bottom: 14px;
+            }
+
+            .ink-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 18px;
+
+                span {
+                    padding: 5px 10px;
+                    border-radius: 6px;
+                    background: rgba(255, 255, 255, 0.055);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: #c8d0dc;
+                }
+            }
+
+            .skeleton-strip {
+                margin-bottom: 18px;
+                padding: 8px;
+                border-radius: 10px;
+                background: rgba(0, 0, 0, 0.28);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+
+                svg {
+                    width: 100%;
+                    height: 56px;
+                    display: block;
+
+                    .mini-arc-flow {
+                        animation: miniArcDash 1.6s linear infinite;
+                    }
+                }
+            }
+        }
+
+        .card-accent-paper {
+            grid-column: span 4;
+            background: linear-gradient(155deg, #fff5f2 0%, #ffffff 100%);
+            color: #14181f;
+            border: 1px solid rgba(255, 77, 45, 0.28);
+
+            &:hover {
+                border-color: #ff4d2d;
+                box-shadow: 0 18px 36px rgba(255, 77, 45, 0.12);
+            }
+
+            p {
+                color: #5b6472;
+            }
+        }
     }
 
     .back-to-top-btn {
-        $size: 40px;
         position: fixed;
-        bottom: 30px;
-        right: -$size;
-        width: $size;
-        height: $size;
-        border-radius: 50%;
-        background-color: #fff;
-        color: #000;
+        right: 28px;
+        bottom: 28px;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: #ff4d2d;
+        color: #ffffff;
         font-size: 20px;
-        z-index: 100;
+        font-weight: 700;
         cursor: pointer;
-        display: grid;
-        place-items: center;
-        transform: translateX(0);
-        transition:
-            transform 0.3s linear,
-            opacity 0.3s linear;
+        z-index: 100;
+        box-shadow: 0 10px 26px rgba(255, 77, 45, 0.35);
         opacity: 0;
-        box-shadow: $box-shadow;
+        pointer-events: none;
+        transform: translateY(14px);
+        transition: all 0.25s ease;
 
         &.show {
-            transform: translateX(-80px);
             opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        &:hover {
+            background: #ff6042;
+            transform: translateY(-2px);
         }
     }
+}
 
-    .header {
-        animation: header 0.3s;
-        @keyframes header {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
+@keyframes paperAuraFloat {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(-56px, 42px, 0) scale(1.08);
+    }
+}
+
+@keyframes miniArcDash {
+    from {
+        stroke-dashoffset: 14;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-view .bento-section .bento-bg-aura,
+    .home-view .bento-section .mini-arc-flow {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 1120px) {
+    .home-view .bento-section {
+        padding: 64px 28px;
+
+        .card-featured {
+            grid-column: span 12;
+            grid-template-columns: 1fr;
+        }
+
+        .card-light,
+        .card-ink,
+        .card-accent-paper {
+            grid-column: span 6;
         }
     }
+}
 
-    .home-view-shuttlecock {
-        position: fixed;
-        bottom: 0;
-        left: 10px;
-        overflow: hidden;
-        height: 63px;
-        transform-origin: center bottom;
-        user-select: none;
-        z-index: 100;
+@media (max-width: 680px) {
+    .home-view .bento-section {
+        padding: 48px 18px;
 
-        > .shuttlecock {
-            background-image: url('@/assets/home-view/毽球_4.png');
-            background-repeat: no-repeat;
-            transform: rotate(-15deg);
-            height: 60px;
-            width: 38px;
-            background-size: contain;
-            background-position: center;
-        }
-    }
-
-    .title {
-        margin-top: $header-height;
-        height: 140px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        font-size: 2.3rem;
-        padding: 0 270px;
-        overflow: hidden;
-        font-weight: bold;
-        margin-bottom: 5px;
-
-        p {
-            font-size: 1.2rem;
-            text-indent: 2em;
-            font-weight: normal;
-            color: #666;
-        }
-    }
-
-    .website-introduction {
-        height: calc(100vh - $header-height);
-    }
-
-    .carousel {
-        height: calc(100vh - $header-height);
-    }
-
-    .box-container {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-evenly;
-
-        .box {
-            margin: 3vh auto;
-            height: 70vh;
-            width: 140vh;
-            border-radius: 30px;
-            transition: transform 0.1s ease;
-            transform-origin: center center;
-            overflow: hidden;
-            box-shadow:
-                inset 0 0 10px 1px rgb(228, 228, 228, 0.1),
-                0 0 1px #d3d3d3,
-                $box-shadow;
-
-            &:nth-child(1) {
-                background-image: linear-gradient(15deg, #f4f7fa, #f4f7fa);
-            }
-
-            &:nth-child(2) {
-                background-image: linear-gradient(15deg, #c8b7ff, #ffdd9d);
-            }
-
-            &:nth-child(3) {
-                background-image: linear-gradient(135deg, #a7c9f4, #659ee8);
-            }
+        .card-light,
+        .card-ink,
+        .card-accent-paper {
+            grid-column: span 12;
         }
     }
 }

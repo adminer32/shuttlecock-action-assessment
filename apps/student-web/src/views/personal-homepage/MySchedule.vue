@@ -597,7 +597,7 @@ const scheduleMapWithColor = computed(() => {
                             $size: 30px;
                             height: $size;
                             width: $size;
-                            background-color: $blue-9;
+                            background-color: #ff4d2d;
                             border-radius: calc($size / 2);
                             display: flex;
                             justify-content: center;

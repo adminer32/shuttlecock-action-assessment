@@ -287,7 +287,7 @@ const handleClose = () => {
 }
 
 .student-card:hover {
-  border-color: var(--primary-blue, #0ea5e9);
+  border-color: var(--primary-blue, #ff4d2d);
   background: var(--bg-primary, #f8fafc);
 }
 
@@ -307,7 +307,7 @@ const handleClose = () => {
 .student-avatar {
   width: 36px;
   height: 36px;
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   border-radius: 50%;
   display: flex;
   align-items: center;

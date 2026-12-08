@@ -98,7 +98,7 @@ const getCheckinStatus = (day: number) => {
 .calendar-header h4 {
   font-size: 1rem;
   font-weight: 500;
-  color: #0ea5e9;
+  color: #ff4d2d;
   margin: 0;
 }
 
@@ -120,8 +120,8 @@ const getCheckinStatus = (day: number) => {
 
 .cal-nav-btn:hover {
   background: #f1f5f9;
-  color: #0ea5e9;
-  border-color: #0ea5e9;
+  color: #ff4d2d;
+  border-color: #ff4d2d;
 }
 
 .calendar-weekdays {
@@ -169,9 +169,9 @@ const getCheckinStatus = (day: number) => {
 }
 
 .calendar-day.today {
-  border: 2px solid #0ea5e9;
+  border: 2px solid #ff4d2d;
   font-weight: bold;
-  color: #0ea5e9;
+  color: #ff4d2d;
 }
 
 /* 个人视图紧凑样式 */

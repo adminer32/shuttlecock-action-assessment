@@ -30,6 +30,7 @@ const showCurriculumCenter = () => {
 
   if (isFirstShowCurriculumCenter) {
     isFirstShowCurriculumCenter = false;
+    loadOptionalThreeAssets();
     nextTick(() => {
       const defaultCanvas = centerOptionRef.value?.querySelector(
           '.motion-demo-default-canvas',
@@ -65,7 +66,9 @@ const showCurriculumCenter = () => {
 
           defaultRenderer!.render(defaultScene, defaultCamera);
           afterRenderer!.render(boneScene, afterCamera);
-          afterAction!.time = defaultAction!.time;
+          if (afterAction && defaultAction) {
+            afterAction.time = defaultAction.time;
+          }
         }
         animationFrameId = requestAnimationFrame(animate);
       })();
@@ -74,67 +77,77 @@ const showCurriculumCenter = () => {
 };
 
 // ———————————————————————————————————————— THREE ————————————————————————————————————————————————
-ThreeUtil.loadGlb('/motion-demo-view/model/scene/羽毛球场.glb').then(
-    (model) => {
-      const floor = model.scenes[0];
-      floor.castShadow = true;
-      floor.scale.set(70, 70, 70);
-      defaultScene.add(floor);
-    },
-);
-const textureLoader = new TextureLoader();
-textureLoader
-    .loadAsync('/motion-demo-view/model/scene/EnvMapTexture.jpg')
-    .then((texture) => {
-      texture.mapping = EquirectangularReflectionMapping;
-      defaultScene.environment = texture;
-      defaultScene.background = texture;
-    });
-let defaultMixer: AnimationMixer;
-let boneMixer: AnimationMixer;
-
-let defaultAction: AnimationAction;
-let afterAction: AnimationAction;
-
-Promise.all([
-  ThreeUtil.loadFBX('/motion-demo-view/model/motion/大腿触球.fbx'),
-  ThreeUtil.loadFBX('/motion-demo-view/model/bone/大腿触球.fbx'),
-]).then((res) => {
-  const defaultModel = res[0];
-  defaultModel.castShadow = true;
-  defaultMixer = new AnimationMixer(defaultModel);
-  defaultScene.add(defaultModel);
-
-  const boneModel = res[1];
-  boneMixer = new AnimationMixer(boneModel);
-  boneScene.add(boneModel);
-
-  const gridHelper = new GridHelper(
-      10000,
-      200,
-      new Color(0xffffff),
-      new Color(0xffffff),
-  );
-  gridHelper.material.opacity = 0.2;
-  gridHelper.material.transparent = true;
-
-  boneScene.add(gridHelper);
-  const boneHelper = new SkeletonHelper(boneModel);
-  boneScene.add(boneHelper);
-
-  boneScene.background = new Color(0x333333);
-
-  defaultAction = defaultMixer.clipAction(defaultModel.animations[0]);
-  afterAction = boneMixer.clipAction(boneModel.animations[0]);
-  defaultAction.play();
-  afterAction.play();
-});
-
 const defaultScene = new Scene();
 const boneScene = new Scene();
 let animationFrameId: number;
 defaultScene.add(new AmbientLight(0xffffff, 5));
 boneScene.add(new AmbientLight(0xffffff, 5));
+
+let defaultMixer: AnimationMixer;
+let boneMixer: AnimationMixer;
+let defaultAction: AnimationAction;
+let afterAction: AnimationAction;
+let threeAssetsLoaded = false;
+
+const loadOptionalThreeAssets = () => {
+  if (threeAssetsLoaded) return;
+  threeAssetsLoaded = true;
+
+  ThreeUtil.loadGlb('/motion-demo-view/model/scene/羽毛球场.glb')
+      .then((model) => {
+        const floor = model.scenes[0];
+        floor.castShadow = true;
+        floor.scale.set(70, 70, 70);
+        defaultScene.add(floor);
+      })
+      .catch(() => {});
+
+  const textureLoader = new TextureLoader();
+  textureLoader
+      .loadAsync('/motion-demo-view/model/scene/EnvMapTexture.jpg')
+      .then((texture) => {
+        texture.mapping = EquirectangularReflectionMapping;
+        defaultScene.environment = texture;
+        defaultScene.background = texture;
+      })
+      .catch(() => {});
+
+  Promise.all([
+    ThreeUtil.loadFBX('/motion-demo-view/model/motion/大腿触球.fbx'),
+    ThreeUtil.loadFBX('/motion-demo-view/model/bone/大腿触球.fbx'),
+  ])
+      .then((res) => {
+        const defaultModel = res[0];
+        defaultModel.castShadow = true;
+        defaultMixer = new AnimationMixer(defaultModel);
+        defaultScene.add(defaultModel);
+
+        const boneModel = res[1];
+        boneMixer = new AnimationMixer(boneModel);
+        boneScene.add(boneModel);
+
+        const gridHelper = new GridHelper(
+            10000,
+            200,
+            new Color(0xffffff),
+            new Color(0xffffff),
+        );
+        gridHelper.material.opacity = 0.2;
+        gridHelper.material.transparent = true;
+
+        boneScene.add(gridHelper);
+        const boneHelper = new SkeletonHelper(boneModel);
+        boneScene.add(boneHelper);
+
+        boneScene.background = new Color(0x333333);
+
+        defaultAction = defaultMixer.clipAction(defaultModel.animations[0]);
+        afterAction = boneMixer.clipAction(boneModel.animations[0]);
+        defaultAction.play();
+        afterAction.play();
+      })
+      .catch(() => {});
+};
 // —————————————————————————————————————————————————————————————————————————————————————————————————
 
 const linkTo = (name: string) => {
@@ -258,38 +271,38 @@ const isIn = computed(() => {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 45px;
+  gap: 38px;
   height: 100%;
-  font-size: 16px;
+  font-size: 15px;
 
   .trigger {
     cursor: pointer;
-    font-size: 16px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 5px;
-    color: #777;
+    gap: 6px;
+    color: #9ba6b7;
     transition: color 0.2s;
     position: relative;
 
     &:hover {
-      color: $blue-7;
+      color: #ffffff;
     }
 
     &.active {
-      color: $blue-7;
+      color: #ffffff;
 
       &::after {
         content: '';
         position: absolute;
-        bottom: 0;
+        bottom: -6px;
         left: 0;
         width: 100%;
-        height: 3px;
-        transform: translateY(100%);
-        background-color: $blue-5;
+        height: 2.5px;
+        border-radius: 2px;
+        background-color: #ff4d2d;
       }
     }
 
@@ -297,24 +310,22 @@ const isIn = computed(() => {
       font-size: 15px;
     }
 
-    .smart-class-icon {
-      width: 25px;
-      height: 25px;
-    }
-
+    .smart-class-icon,
     .personal-assessment-icon {
-      width: 25px;
-      height: 25px;
+      width: 21px;
+      height: 21px;
+      filter: brightness(0) invert(0.85);
     }
 
     .mark {
       position: fixed;
       inset: 0;
-      background-color: rgba(51, 51, 51, 0.2);
+      background-color: rgba(11, 15, 20, 0.72);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 40px;
+      gap: 32px;
       transition: opacity 0.3s linear;
       z-index: 1000;
 
@@ -323,15 +334,16 @@ const isIn = computed(() => {
         $card-width: 340px;
         height: $card-height;
         width: $card-width;
-        background-color: rgba(255, 255, 255);
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-        border-radius: 12px;
+        background-color: #f7f4ed;
+        border: 1px solid rgba(20, 24, 31, 0.14);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        border-radius: 18px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 16px;
+        padding: 18px;
         overflow: hidden;
-        color: #1f2020;
+        color: #14181f;
 
         .card-icon {
           height: 55%;
@@ -433,7 +445,8 @@ const isIn = computed(() => {
           }
 
           &.motion-demo {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background: linear-gradient(135deg, #1b2430 0%, #0b0f14 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
 
             .motion-demo-after-canvas {
               position: absolute;
@@ -461,14 +474,15 @@ const isIn = computed(() => {
 
           .title {
             font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 6px;
+            font-weight: 800;
+            color: #14181f;
+            margin: 12px 0 6px;
           }
 
           .description {
-            font-size: 12px;
-            color: #666;
-            line-height: 1.5;
+            font-size: 13px;
+            color: #5b6472;
+            line-height: 1.6;
             overflow: hidden;
             display: -webkit-box;
             -webkit-line-clamp: 3;
@@ -481,18 +495,20 @@ const isIn = computed(() => {
           display: flex;
           align-items: center;
           gap: 6px;
-          padding: 8px 16px;
-          background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+          padding: 9px 18px;
+          background: #ff4d2d;
           color: white;
           border: none;
-          border-radius: 6px;
+          border-radius: 8px;
           cursor: pointer;
           font-size: 14px;
-          transition: all 0.3s;
+          font-weight: 600;
+          transition: all 0.2s ease;
 
           &:hover {
-            transform: translateX(4px);
-            box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+            background: #ff6042;
+            transform: translateX(3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 45, 0.35);
           }
 
           .iconfont {
@@ -525,6 +541,32 @@ const isIn = computed(() => {
           opacity: 0;
           transform: translateY(30px);
         }
+      }
+    }
+  }
+
+  @media (max-width: 960px) {
+    gap: 10px;
+    font-size: 12.5px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .trigger {
+      font-size: 12.5px;
+      gap: 2px;
+      flex-shrink: 0;
+
+      .smart-class-icon,
+      .personal-assessment-icon,
+      .icon-home,
+      .icon-book-open {
+        display: none;
       }
     }
   }

@@ -542,7 +542,7 @@ onBeforeUnmount(() => {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   color: white;
   display: flex;
   align-items: center;
@@ -607,7 +607,7 @@ onBeforeUnmount(() => {
 
 .progress-played {
   height: 100%;
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   border-radius: 2px;
   position: relative;
 }
@@ -619,7 +619,7 @@ onBeforeUnmount(() => {
   top: -4px;
   width: 12px;
   height: 12px;
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   border-radius: 50%;
   opacity: 0;
   transition: opacity 0.2s;
@@ -718,8 +718,8 @@ onBeforeUnmount(() => {
 
 .upload-area:hover,
 .upload-area.is-dragging {
-  border-color: var(--primary-blue, #0ea5e9);
-  background: rgba(14, 165, 233, 0.05);
+  border-color: var(--primary-blue, #ff4d2d);
+  background: rgba(255, 77, 45, 0.05);
 }
 
 .upload-icon {
@@ -729,7 +729,7 @@ onBeforeUnmount(() => {
 
 .upload-area:hover .upload-icon,
 .upload-area.is-dragging .upload-icon {
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .upload-text {
@@ -809,7 +809,7 @@ onBeforeUnmount(() => {
 
 .progress-bar-fill {
   height: 100%;
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   border-radius: 4px;
   transition: width 0.3s ease;
 }
@@ -817,7 +817,7 @@ onBeforeUnmount(() => {
 .progress-text {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   min-width: 40px;
 }
 
@@ -851,12 +851,12 @@ onBeforeUnmount(() => {
 }
 
 .action-btn.primary {
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   color: white;
 }
 
 .action-btn.primary:hover {
-  background: #0284c7;
+  background: #df3a1c;
   transform: translateY(-1px);
 }
 

@@ -269,7 +269,7 @@ function getScoreClass(score: number): string {
   justify-content: space-between;
   padding: 20px 24px;
   border-bottom: 1px solid #e2e8f0;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  background: linear-gradient(135deg, #fff5f2 0%, #fff0ed 100%);
 }
 
 .header-left {
@@ -286,7 +286,7 @@ function getScoreClass(score: number): string {
 }
 
 .student-name {
-  background: #0ea5e9;
+  background: #ff4d2d;
   color: white;
   padding: 4px 12px;
   border-radius: 20px;
@@ -333,7 +333,7 @@ function getScoreClass(score: number): string {
   width: 40px;
   height: 40px;
   border: 3px solid #e2e8f0;
-  border-top-color: #0ea5e9;
+  border-top-color: #ff4d2d;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -392,7 +392,7 @@ function getScoreClass(score: number): string {
 }
 
 .info-value.highlight {
-  color: #0ea5e9;
+  color: #ff4d2d;
 }
 
 .info-value.mono {
@@ -528,7 +528,7 @@ function getScoreClass(score: number): string {
 }
 
 .score-summary {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  background: linear-gradient(135deg, #fff5f2 0%, #fff0ed 100%);
   border: 1px solid #bae6fd;
   border-radius: 16px;
   padding: 20px;
@@ -552,7 +552,7 @@ function getScoreClass(score: number): string {
 }
 
 .main-score .score-value.excellent { color: #10b981; }
-.main-score .score-value.good { color: #3b82f6; }
+.main-score .score-value.good { color: #ff4d2d; }
 .main-score .score-value.fair { color: #f59e0b; }
 .main-score .score-value.poor { color: #ef4444; }
 
@@ -588,7 +588,7 @@ function getScoreClass(score: number): string {
 }
 
 .sub-value.excellent { color: #10b981; }
-.sub-value.good { color: #3b82f6; }
+.sub-value.good { color: #ff4d2d; }
 .sub-value.fair { color: #f59e0b; }
 .sub-value.poor { color: #ef4444; }
 

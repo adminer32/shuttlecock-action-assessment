@@ -769,7 +769,7 @@ watch(isAnalyzing, async (newVal) => {
   padding: 10px 24px;
   border: none;
   border-radius: 20px;
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   color: white;
   font-size: 0.9rem;
   cursor: pointer;
@@ -778,7 +778,7 @@ watch(isAnalyzing, async (newVal) => {
 }
 
 .retry-btn:hover {
-  background: var(--primary-hover, #0284c7);
+  background: var(--primary-hover, #df3a1c);
   transform: scale(1.05);
 }
 
@@ -830,7 +830,7 @@ watch(isAnalyzing, async (newVal) => {
   align-items: center;
   justify-content: center;
   font-size: 2rem;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   cursor: pointer;
   pointer-events: auto;
   transition: all 0.2s ease;
@@ -870,13 +870,13 @@ watch(isAnalyzing, async (newVal) => {
 .progress-buffered {
   position: absolute;
   height: 100%;
-  background: rgba(14, 165, 233, 0.2);
+  background: rgba(255, 77, 45, 0.2);
   border-radius: 3px;
 }
 
 .progress-played {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary-blue, #0ea5e9), var(--primary-hover, #0284c7));
+  background: linear-gradient(90deg, var(--primary-blue, #ff4d2d), var(--primary-hover, #df3a1c));
   border-radius: 3px;
   position: relative;
   transition: width 0.1s linear;
@@ -890,7 +890,7 @@ watch(isAnalyzing, async (newVal) => {
   width: 16px;
   height: 16px;
   background: #ffffff;
-  border: 3px solid var(--primary-blue, #0ea5e9);
+  border: 3px solid var(--primary-blue, #ff4d2d);
   border-radius: 50%;
   opacity: 0;
   transition: opacity 0.2s ease;
@@ -937,21 +937,21 @@ watch(isAnalyzing, async (newVal) => {
 
 .control-btn:hover {
   background: var(--hover-bg, #f1f5f9);
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .play-btn {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   color: white;
   justify-content: center;
   font-size: 1rem;
 }
 
 .play-btn:hover {
-  background: var(--primary-hover, #0284c7);
+  background: var(--primary-hover, #df3a1c);
   color: white;
   transform: scale(1.05);
 }
@@ -983,11 +983,11 @@ watch(isAnalyzing, async (newVal) => {
 }
 
 .speed-btn:hover {
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .speed-btn.active {
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   color: white;
 }
 
@@ -999,7 +999,7 @@ watch(isAnalyzing, async (newVal) => {
 }
 
 .action-btn:hover {
-  background: var(--primary-light, #e0f2fe);
+  background: var(--primary-light, #fff0ed);
 }
 
 .action-btn svg {
@@ -1103,11 +1103,11 @@ watch(isAnalyzing, async (newVal) => {
 }
 
 .tab-item:hover {
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .tab-item.active {
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   font-weight: 600;
 }
 
@@ -1118,7 +1118,7 @@ watch(isAnalyzing, async (newVal) => {
   left: 0;
   right: 0;
   height: 3px;
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   border-radius: 3px 3px 0 0;
 }
 
@@ -1148,17 +1148,17 @@ watch(isAnalyzing, async (newVal) => {
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border: 1px dashed var(--primary-blue, #0ea5e9);
+  border: 1px dashed var(--primary-blue, #ff4d2d);
   border-radius: 20px;
   background: transparent;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   font-size: 0.78rem;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .add-note-btn:hover {
-  background: var(--primary-light, #e0f2fe);
+  background: var(--primary-light, #fff0ed);
 }
 
 .save-note-btn {
@@ -1166,9 +1166,9 @@ watch(isAnalyzing, async (newVal) => {
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border: 1px solid var(--primary-blue, #0ea5e9);
+  border: 1px solid var(--primary-blue, #ff4d2d);
   border-radius: 20px;
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   color: white;
   font-size: 0.78rem;
   cursor: pointer;
@@ -1176,8 +1176,8 @@ watch(isAnalyzing, async (newVal) => {
 }
 
 .save-note-btn:hover {
-  background: var(--primary-hover, #0284c7);
-  border-color: var(--primary-hover, #0284c7);
+  background: var(--primary-hover, #df3a1c);
+  border-color: var(--primary-hover, #df3a1c);
 }
 
 .notes-list {
@@ -1210,7 +1210,7 @@ watch(isAnalyzing, async (newVal) => {
 }
 
 .note-input:focus {
-  border-bottom-color: var(--primary-blue, #0ea5e9);
+  border-bottom-color: var(--primary-blue, #ff4d2d);
 }
 
 .note-input::placeholder {
@@ -1265,8 +1265,8 @@ watch(isAnalyzing, async (newVal) => {
 }
 
 .stat-card:hover {
-  border-color: var(--primary-blue, #0ea5e9);
-  box-shadow: 0 3px 10px rgba(14, 165, 233, 0.08);
+  border-color: var(--primary-blue, #ff4d2d);
+  box-shadow: 0 3px 10px rgba(255, 77, 45, 0.08);
 }
 
 .stat-icon {
@@ -1283,7 +1283,7 @@ watch(isAnalyzing, async (newVal) => {
 .stat-value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   line-height: 1;
 }
 

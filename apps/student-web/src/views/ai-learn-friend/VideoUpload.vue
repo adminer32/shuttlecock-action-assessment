@@ -182,13 +182,13 @@ const formatFileSize = (bytes: number): string => {
     background: rgba(255, 255, 255, 0.95);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(24, 144, 255, 0.1);
-    border: 1px solid rgba(24, 144, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(255, 77, 45, 0.1);
+    border: 1px solid rgba(255, 77, 45, 0.1);
 
     .mode-tabs {
         display: flex;
-        background: linear-gradient(135deg, rgba(24, 144, 255, 0.06), rgba(105, 192, 255, 0.03));
-        border-bottom: 1px solid rgba(24, 144, 255, 0.08);
+        background: linear-gradient(135deg, rgba(255, 77, 45, 0.06), rgba(255, 121, 94, 0.03));
+        border-bottom: 1px solid rgba(255, 77, 45, 0.08);
 
         .tab {
             flex: 1;
@@ -207,12 +207,12 @@ const formatFileSize = (bytes: number): string => {
             }
 
             &:hover {
-                background: rgba(24, 144, 255, 0.08);
-                color: #1890ff;
+                background: rgba(255, 77, 45, 0.08);
+                color: #ff4d2d;
             }
 
             &.active {
-                background: linear-gradient(135deg, #1890ff, #69c0ff);
+                background: linear-gradient(135deg, #ff4d2d, #ff795e);
                 color: #fff;
 
                 .iconfont {
@@ -233,11 +233,11 @@ const formatFileSize = (bytes: number): string => {
         min-height: 200px;
 
         &:hover {
-            background: rgba(24, 144, 255, 0.04);
+            background: rgba(255, 77, 45, 0.04);
 
             .upload-icon {
                 transform: scale(1.1);
-                box-shadow: 0 8px 30px rgba(24, 144, 255, 0.4);
+                box-shadow: 0 8px 30px rgba(255, 77, 45, 0.4);
             }
         }
 
@@ -245,12 +245,12 @@ const formatFileSize = (bytes: number): string => {
             width: 72px;
             height: 72px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #1890ff, #69c0ff);
+            background: linear-gradient(135deg, #ff4d2d, #ff795e);
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 20px;
-            box-shadow: 0 6px 24px rgba(24, 144, 255, 0.35);
+            box-shadow: 0 6px 24px rgba(255, 77, 45, 0.35);
             transition: all 0.3s;
 
             .iconfont {
@@ -295,14 +295,14 @@ const formatFileSize = (bytes: number): string => {
                 width: 48px;
                 height: 48px;
                 border-radius: 12px;
-                background: linear-gradient(135deg, rgba(24, 144, 255, 0.12), rgba(105, 192, 255, 0.08));
+                background: linear-gradient(135deg, rgba(255, 77, 45, 0.12), rgba(255, 121, 94, 0.08));
                 display: flex;
                 align-items: center;
                 justify-content: center;
 
                 .iconfont {
                     font-size: 24px;
-                    color: #1890ff;
+                    color: #ff4d2d;
                 }
             }
 
@@ -337,7 +337,7 @@ const formatFileSize = (bytes: number): string => {
                 display: block;
                 text-align: center;
                 font-size: 12px;
-                color: #1890ff;
+                color: #ff4d2d;
                 margin-top: 8px;
             }
         }
@@ -353,7 +353,7 @@ const formatFileSize = (bytes: number): string => {
             align-items: center;
             gap: 6px;
             padding: 10px 24px;
-            background: linear-gradient(135deg, #1890ff, #69c0ff);
+            background: linear-gradient(135deg, #ff4d2d, #ff795e);
             color: #fff;
             border: none;
             border-radius: 20px;
@@ -361,7 +361,7 @@ const formatFileSize = (bytes: number): string => {
             font-weight: 500;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 4px 16px rgba(24, 144, 255, 0.3);
+            box-shadow: 0 4px 16px rgba(255, 77, 45, 0.3);
 
             .iconfont {
                 font-size: 14px;
@@ -369,7 +369,7 @@ const formatFileSize = (bytes: number): string => {
 
             &:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(24, 144, 255, 0.4);
+                box-shadow: 0 6px 20px rgba(255, 77, 45, 0.4);
             }
         }
 
@@ -403,18 +403,18 @@ const formatFileSize = (bytes: number): string => {
             gap: 10px;
             padding: 12px 16px;
             background: #f8fbff;
-            border: 1px solid rgba(24, 144, 255, 0.2);
+            border: 1px solid rgba(255, 77, 45, 0.2);
             border-radius: 12px;
             transition: all 0.3s;
 
             &:focus-within {
-                border-color: #1890ff;
-                box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+                border-color: #ff4d2d;
+                box-shadow: 0 0 0 3px rgba(255, 77, 45, 0.1);
             }
 
             .iconfont {
                 font-size: 18px;
-                color: #1890ff;
+                color: #ff4d2d;
             }
 
             .link-input {
@@ -436,7 +436,7 @@ const formatFileSize = (bytes: number): string => {
             align-items: center;
             gap: 6px;
             padding: 12px 32px;
-            background: linear-gradient(135deg, #1890ff, #69c0ff);
+            background: linear-gradient(135deg, #ff4d2d, #ff795e);
             color: #fff;
             border: none;
             border-radius: 24px;
@@ -444,7 +444,7 @@ const formatFileSize = (bytes: number): string => {
             font-weight: 500;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 4px 16px rgba(24, 144, 255, 0.3);
+            box-shadow: 0 4px 16px rgba(255, 77, 45, 0.3);
 
             .iconfont {
                 font-size: 16px;
@@ -452,7 +452,7 @@ const formatFileSize = (bytes: number): string => {
 
             &:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(24, 144, 255, 0.4);
+                box-shadow: 0 6px 20px rgba(255, 77, 45, 0.4);
             }
         }
     }

@@ -90,6 +90,6 @@ const option = computed(() => ({
   margin-right: 4px;
 }
 
-.self-dot { background: #0ea5e9; }
-.avg-dot { border: 1px dashed #0ea5e9; }
+.self-dot { background: #ff4d2d; }
+.avg-dot { border: 1px dashed #ff4d2d; }
 </style>

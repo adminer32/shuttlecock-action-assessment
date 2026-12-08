@@ -177,9 +177,9 @@ const handleAdd = () => {
 }
 
 .cat-btn.active {
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   color: white;
-  border-color: var(--primary-blue, #0ea5e9);
+  border-color: var(--primary-blue, #ff4d2d);
 }
 
 .video-list {

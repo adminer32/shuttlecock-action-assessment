@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import PersonIcon from '@/assets/nav/Person.svg';
 import LogOutIcon from '@/assets/nav/LogOut.svg';
+import defaultAvatar from '@/assets/home-view/avatar.svg';
 import { computed } from 'vue';
 
 const router = useRouter();
@@ -20,7 +21,7 @@ const handleLogout = () => {
   localStorage.removeItem('refresh_token');
   userStore.myInfo.name = '请登陆';
   userStore.myInfo.username = '请登陆';
-  userStore.myInfo.avatar = '/src/assets/avatar.svg';
+  userStore.myInfo.avatar = defaultAvatar;
   router.push({ name: 'login' });
 };
 </script>
@@ -76,7 +77,7 @@ const handleLogout = () => {
 <style lang="scss" scoped>
 .header {
     height: $header-height;
-    padding: 0 50px;
+    padding: 0 44px;
     display: grid;
     align-items: center;
     justify-content: center;
@@ -87,35 +88,34 @@ const handleLogout = () => {
     top: 0;
     z-index: 100;
     white-space: nowrap;
-    background-color: rgba(255, 255, 255);
-    box-shadow: $box-shadow;
-
-    @include useMediaQuery(
-        phone,
-        (
-            padding: 0 10px,
-        )
-    );
+    background-color: rgba(11, 15, 20, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
 
     .left {
         height: 100%;
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        font-size: 1.7rem;
+        font-size: 1.45rem;
         white-space: nowrap;
-        font-weight: bold;
+        font-weight: 800;
 
         .logo {
-            height: 60%;
-            margin-right: 10px;
+            height: 38px;
+            width: 38px;
+            margin-right: 12px;
             background-color: #fff;
-            box-shadow: 0 0 1px #99999999;
+            padding: 2px;
             border-radius: 10px;
+            object-fit: contain;
         }
 
         .site-title {
-            color: #444;
+            color: #f5f3ee;
+            letter-spacing: 0.04em;
         }
     }
 
@@ -124,7 +124,7 @@ const handleLogout = () => {
         height: 100%;
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 16px;
 
         .dropdown {
             display: flex;
@@ -135,22 +135,33 @@ const handleLogout = () => {
                 display: flex;
                 flex-direction: row;
                 align-items: center;
-                gap: 6px;
+                gap: 8px;
+                padding: 4px 12px 4px 5px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.1);
                 cursor: pointer;
+                transition: border-color 0.2s ease, background-color 0.2s ease;
+
+                &:hover {
+                    border-color: rgba(255, 77, 45, 0.65);
+                    background: rgba(255, 255, 255, 0.08);
+                }
 
                 .avatar {
-                    $size: 40px;
+                    $size: 32px;
                     width: $size;
                     height: $size;
                     border-radius: 50%;
-                    background-color: #818181;
+                    background-color: #2b3340;
+                    border: 1.5px solid #ff4d2d;
                 }
 
                 .my-info {
                     .username {
-                        font-size: 14px;
-                        font-weight: 500;
-                        color: #333;
+                        font-size: 13.5px;
+                        font-weight: 600;
+                        color: #f5f3ee;
                     }
                     .login-day-count {
                         font-size: 12px;
@@ -158,54 +169,58 @@ const handleLogout = () => {
                 }
 
                 .icon-xia {
-                    font-size: 12px;
-                    color: #999;
-                    margin-left: 4px;
+                    font-size: 11px;
+                    color: #9ba6b7;
+                    margin-left: 2px;
                 }
             }
 
             .dropdown-card {
-                background-color: #fff;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-                border-radius: 8px;
-                width: 240px;
+                background-color: #141b24;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+                border-radius: 14px;
+                width: 232px;
                 z-index: 1000;
                 padding: 0;
+                overflow: hidden;
 
                 .user-info-section {
                     display: flex;
                     align-items: center;
                     padding: 16px;
                     gap: 12px;
+                    background: rgba(255, 255, 255, 0.03);
 
                     .user-avatar {
-                        $size: 48px;
+                        $size: 44px;
                         width: $size;
                         height: $size;
                         border-radius: 50%;
-                        background-color: #818181;
+                        background-color: #2b3340;
+                        border: 2px solid #ff4d2d;
                     }
 
                     .user-details {
                         flex: 1;
 
                         .user-name {
-                            font-size: 16px;
-                            font-weight: 500;
-                            color: #333;
-                            margin-bottom: 4px;
+                            font-size: 15px;
+                            font-weight: 700;
+                            color: #ffffff;
+                            margin-bottom: 2px;
                         }
 
                         .user-role {
                             font-size: 12px;
-                            color: #999;
+                            color: #8f9bad;
                         }
                     }
                 }
 
                 .divider {
                     height: 1px;
-                    background-color: #f0f0f0;
+                    background-color: rgba(255, 255, 255, 0.08);
                     margin: 0;
                 }
 
@@ -215,18 +230,65 @@ const handleLogout = () => {
                     padding: 12px 16px;
                     border-radius: 0;
                     gap: 12px;
-                    color: #333;
+                    color: #d6dde8;
                     font-size: 14px;
+                    cursor: pointer;
+                    transition: background-color 0.2s ease, color 0.2s ease;
 
                     &:hover {
-                        background-color: #f5f5f5;
+                        background-color: rgba(255, 77, 45, 0.14);
+                        color: #ffffff;
                     }
 
                     .item-icon {
                         width: 16px;
                         height: 16px;
-                        color: #1890ff;
+                        filter: brightness(0) invert(0.9);
                     }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 960px) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        gap: 8px;
+
+        .left {
+            font-size: 1rem;
+            flex-shrink: 0;
+
+            .logo {
+                height: 32px;
+                width: 32px;
+                margin-right: 4px;
+            }
+
+            .site-title {
+                display: none;
+            }
+        }
+
+        .right {
+            flex-shrink: 0;
+            gap: 6px;
+
+            .dropdown .trigger {
+                padding: 2px;
+                background: transparent;
+                border-color: transparent;
+
+                .avatar {
+                    width: 30px;
+                    height: 30px;
+                }
+
+                .my-info,
+                .icon-xia {
+                    display: none;
                 }
             }
         }

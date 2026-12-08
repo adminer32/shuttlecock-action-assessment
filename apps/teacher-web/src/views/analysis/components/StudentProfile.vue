@@ -75,7 +75,7 @@ const showBodyAnalysis = ref(false)
 .avatar-large {
   width: 72px;
   height: 72px;
-  background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
   color: white;
   border-radius: 20px;
   display: flex;
@@ -83,7 +83,7 @@ const showBodyAnalysis = ref(false)
   justify-content: center;
   font-size: 1.8rem;
   font-weight: 800;
-  box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(255, 77, 45, 0.3);
 }
 
 .status-indicator {
@@ -131,7 +131,7 @@ const showBodyAnalysis = ref(false)
 }
 
 .student-meta strong {
-  color: #0ea5e9;
+  color: #ff4d2d;
   font-size: 1.1rem;
 }
 
@@ -163,7 +163,7 @@ const showBodyAnalysis = ref(false)
   align-items: center;
   gap: 5px;
   font-weight: 600;
-  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  background: linear-gradient(135deg, #fff0ed 0%, #bae6fd 100%);
   color: #0369a1;
   border: 1px solid #7dd3fc;
   cursor: pointer;
@@ -173,7 +173,7 @@ const showBodyAnalysis = ref(false)
 .body-analysis-btn:hover {
   background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+  box-shadow: 0 4px 12px rgba(255, 77, 45, 0.25);
 }
 
 .body-analysis-btn svg {

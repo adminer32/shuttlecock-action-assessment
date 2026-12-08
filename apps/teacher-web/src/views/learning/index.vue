@@ -758,7 +758,7 @@ const handleDeleteHistoryGroup = async (groupId: number) => {
 }
 
 .stat-icon.completion {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  background: linear-gradient(135deg, #ffe5df 0%, #bfdbfe 100%);
 }
 
 .stat-icon.completion::before {
@@ -1022,8 +1022,8 @@ const handleDeleteHistoryGroup = async (groupId: number) => {
 .week-number {
   font-weight: 700;
   font-size: 1.05rem;
-  color: #2563eb;
-  background: #dbeafe;
+  color: #df3a1c;
+  background: #ffe5df;
   padding: 4px 12px;
   border-radius: 20px;
 }
@@ -1101,10 +1101,10 @@ const handleDeleteHistoryGroup = async (groupId: number) => {
 }
 
 .tips-card {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  background: linear-gradient(135deg, #fff5f2 0%, #fff0ed 100%);
   padding: 16px;
   border-radius: 10px;
-  border-left: 4px solid #0ea5e9;
+  border-left: 4px solid #ff4d2d;
 }
 
 .tips-card p {

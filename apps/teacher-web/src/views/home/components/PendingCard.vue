@@ -65,7 +65,7 @@ const handleAction = (route: string) => {
 }
 
 .badge-count {
-  background: #0ea5e9;
+  background: #ff4d2d;
   color: white;
   padding: 2px 10px;
   border-radius: 30px;

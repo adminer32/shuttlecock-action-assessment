@@ -323,7 +323,7 @@ const handleAiGenerate = async () => {
 }
 
 .video-upload-area:hover {
-  border-color: #0ea5e9;
+  border-color: #ff4d2d;
   background: #f8fafc;
 }
 
@@ -373,7 +373,7 @@ const handleAiGenerate = async () => {
 }
 
 .ai-generate-panel {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  background: linear-gradient(135deg, #fff5f2 0%, #fff0ed 100%);
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;

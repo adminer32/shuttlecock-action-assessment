@@ -127,6 +127,10 @@ export const useAiNoteStore = defineStore('useAiNoteStore', {
                             _isSelected: false,
                         };
                     });
+                    if (this.historyList.length > 0 && this.selectedIndex == null) {
+                        this.selectedIndex = 0;
+                        this.showUploadPage = false;
+                    }
                 } else {
                     message.error(res.message).then();
                 }

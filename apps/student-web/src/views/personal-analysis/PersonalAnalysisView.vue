@@ -53,11 +53,15 @@ onMounted(() => {
                 
                 <div class="sidebar-header">
                     <div class="header-icon">
-                        <span class="iconfont icon-chart"></span>
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18" />
+                            <path d="M18 17V9" />
+                            <path d="M13 17V5" />
+                            <path d="M8 17v-3" />
+                        </svg>
                     </div>
                     <div class="header-text">
                         <h3>个人分析</h3>
-                        <p>Personal Analysis</p>
                     </div>
                 </div>
 
@@ -78,7 +82,6 @@ onMounted(() => {
                             </div>
                             <div class="menu-info">
                                 <span class="menu-text">{{ tab.name }}</span>
-                                <span class="menu-desc">{{ tab.description }}</span>
                             </div>
                             <div class="active-indicator"></div>
                         </div>
@@ -88,7 +91,7 @@ onMounted(() => {
                 <div class="sidebar-footer">
                     <div class="footer-decoration"></div>
                     <div class="footer-text">
-                        <span>翎翼毽球</span>
+                        <span>凌空 · 毽影 · LINGKONG LAB</span>
                     </div>
                 </div>
             </div>
@@ -108,7 +111,7 @@ onMounted(() => {
     flex-direction: column;
     height: 100vh;
     overflow: hidden;
-    background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+    background: #f3efe6;
 
     .main {
         flex: 1;
@@ -118,14 +121,13 @@ onMounted(() => {
 
         .sidebar {
             width: 260px;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            border-right: 1px solid rgba(24, 144, 255, 0.1);
+            background: #10151d;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
-            box-shadow: 4px 0 24px rgba(24, 144, 255, 0.08);
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.16);
 
             .sidebar-decoration {
                 position: absolute;
@@ -139,20 +141,21 @@ onMounted(() => {
                 .decoration-circle {
                     position: absolute;
                     border-radius: 50%;
-                    background: linear-gradient(135deg, rgba(24, 144, 255, 0.15) 0%, rgba(105, 192, 255, 0.08) 100%);
-                    
+                    background: radial-gradient(circle, rgba(255, 77, 45, 0.2) 0%, transparent 70%);
+
                     &.circle-1 {
                         width: 180px;
                         height: 180px;
                         top: -60px;
                         right: -60px;
                     }
-                    
+
                     &.circle-2 {
                         width: 120px;
                         height: 120px;
                         top: 80px;
                         left: -40px;
+                        background: radial-gradient(circle, rgba(0, 229, 160, 0.12) 0%, transparent 70%);
                     }
                 }
             }
@@ -161,22 +164,23 @@ onMounted(() => {
                 display: flex;
                 align-items: center;
                 gap: 14px;
-                padding: 28px 24px;
+                padding: 26px 22px;
                 position: relative;
                 z-index: 1;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 
                 .header-icon {
-                    width: 48px;
-                    height: 48px;
-                    border-radius: 14px;
-                    background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                    width: 46px;
+                    height: 46px;
+                    border-radius: 12px;
+                    background: #ff4d2d;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    box-shadow: 0 4px 16px rgba(24, 144, 255, 0.35);
+                    box-shadow: 0 8px 20px rgba(255, 77, 45, 0.32);
 
                     .icon-chart {
-                        font-size: 24px;
+                        font-size: 22px;
                         color: #fff;
                     }
                 }
@@ -184,24 +188,25 @@ onMounted(() => {
                 .header-text {
                     h3 {
                         margin: 0;
-                        font-size: 18px;
+                        font-size: 17px;
                         font-weight: 700;
-                        color: #333;
-                        letter-spacing: 1px;
+                        color: #ffffff;
+                        letter-spacing: 0.5px;
                     }
 
                     p {
                         margin: 2px 0 0 0;
                         font-size: 11px;
-                        color: #999;
-                        letter-spacing: 0.5px;
+                        color: #8f9bad;
+                        letter-spacing: 0.8px;
+                        text-transform: uppercase;
                     }
                 }
             }
 
             .sidebar-menu {
                 flex: 1;
-                padding: 16px 16px;
+                padding: 16px 14px;
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
@@ -210,76 +215,54 @@ onMounted(() => {
 
                 .menu-item {
                     position: relative;
-                    border-radius: 14px;
+                    border-radius: 12px;
                     overflow: hidden;
                     cursor: pointer;
-                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                    animation: slideIn 0.4s ease backwards;
-                    animation-delay: var(--delay);
-
-                    @keyframes slideIn {
-                        from {
-                            opacity: 0;
-                            transform: translateX(-20px);
-                        }
-                        to {
-                            opacity: 1;
-                            transform: translateX(0);
-                        }
-                    }
+                    transition: all 0.22s ease;
 
                     .menu-item-bg {
                         position: absolute;
                         inset: 0;
-                        background: linear-gradient(135deg, rgba(24, 144, 255, 0.08) 0%, rgba(105, 192, 255, 0.04) 100%);
+                        background: rgba(255, 255, 255, 0.04);
                         opacity: 0;
-                        transition: opacity 0.3s ease;
+                        transition: opacity 0.2s ease;
                     }
 
                     &:hover {
-                        transform: translateX(4px);
-                        
                         .menu-item-bg {
                             opacity: 1;
-                        }
-
-                        .menu-icon .icon-glow {
-                            opacity: 0.5;
                         }
                     }
 
                     &.active {
                         .menu-item-bg {
                             opacity: 1;
-                            background: linear-gradient(135deg, rgba(24, 144, 255, 0.15) 0%, rgba(105, 192, 255, 0.08) 100%);
+                            background: rgba(255, 77, 45, 0.14);
                         }
 
                         .menu-icon {
+                            background: #ff4d2d;
+
                             .iconfont {
                                 color: #fff;
-                            }
-                            
-                            .icon-glow {
-                                opacity: 1;
-                                background: rgba(255, 255, 255, 0.3);
                             }
                         }
 
                         .menu-info {
                             .menu-text {
-                                color: #1890ff;
-                                font-weight: 600;
+                                color: #ffffff;
+                                font-weight: 700;
                             }
 
                             .menu-desc {
-                                color: rgba(24, 144, 255, 0.7);
+                                color: #ff9c88;
                             }
                         }
 
                         .active-indicator {
-                            width: 4px;
-                            height: 70%;
-                            background: linear-gradient(180deg, #1890ff, #69c0ff);
+                            width: 3.5px;
+                            height: 66%;
+                            background: #ff4d2d;
                             border-radius: 0 4px 4px 0;
                         }
                     }
@@ -287,56 +270,48 @@ onMounted(() => {
                     .menu-item-content {
                         display: flex;
                         align-items: center;
-                        gap: 14px;
-                        padding: 16px 18px;
+                        gap: 13px;
+                        padding: 14px 16px;
                         position: relative;
 
                         .menu-icon {
-                            width: 44px;
-                            height: 44px;
-                            border-radius: 12px;
-                            background: linear-gradient(135deg, rgba(24, 144, 255, 0.12) 0%, rgba(105, 192, 255, 0.08) 100%);
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 10px;
+                            background: rgba(255, 255, 255, 0.06);
                             display: flex;
                             align-items: center;
                             justify-content: center;
                             position: relative;
-                            transition: all 0.3s ease;
+                            transition: all 0.22s ease;
 
                             .iconfont {
-                                font-size: 20px;
-                                color: #666;
-                                transition: all 0.3s ease;
+                                font-size: 19px;
+                                color: #9ba6b7;
+                                transition: all 0.22s ease;
                                 position: relative;
                                 z-index: 1;
                             }
 
                             .icon-glow {
-                                position: absolute;
-                                inset: -2px;
-                                border-radius: 14px;
-                                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
-                                opacity: 0;
-                                filter: blur(8px);
-                                transition: opacity 0.3s ease;
+                                display: none;
                             }
                         }
 
                         .menu-info {
                             display: flex;
                             flex-direction: column;
-                            gap: 3px;
+                            gap: 2px;
 
                             .menu-text {
-                                font-size: 15px;
-                                font-weight: 500;
-                                color: #333;
-                                transition: all 0.3s ease;
+                                font-size: 14.5px;
+                                font-weight: 600;
+                                color: #d6dde8;
                             }
 
                             .menu-desc {
-                                font-size: 11px;
-                                color: #999;
-                                transition: all 0.3s ease;
+                                font-size: 11.5px;
+                                color: #7c8798;
                             }
                         }
 
@@ -347,33 +322,33 @@ onMounted(() => {
                             transform: translateY(-50%);
                             width: 0;
                             height: 0;
-                            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                            transition: all 0.22s ease;
                         }
                     }
                 }
             }
 
             .sidebar-footer {
-                padding: 20px 24px;
+                padding: 18px 20px;
                 position: relative;
                 z-index: 1;
 
                 .footer-decoration {
                     height: 1px;
-                    background: linear-gradient(90deg, transparent, rgba(24, 144, 255, 0.2), transparent);
-                    margin-bottom: 16px;
+                    background: rgba(255, 255, 255, 0.08);
+                    margin-bottom: 14px;
                 }
 
                 .footer-text {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 8px;
 
                     span {
-                        font-size: 12px;
-                        color: #999;
-                        letter-spacing: 1px;
+                        font-size: 11px;
+                        font-family: ui-monospace, monospace;
+                        color: #6d788a;
+                        letter-spacing: 0.08em;
                     }
                 }
             }
@@ -383,6 +358,7 @@ onMounted(() => {
             flex: 1;
             height: 100%;
             overflow-y: auto;
+            background: #f3efe6;
         }
     }
 }

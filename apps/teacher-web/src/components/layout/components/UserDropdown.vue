@@ -96,41 +96,41 @@ const handleCommand = (command: string) => {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 12px 4px 4px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  padding: 4px 12px 4px 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 40px;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .user-avatar-wrapper:hover {
-  background: #f8fafc;
-  border-color: #0ea5e9;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 77, 45, 0.7);
 }
 
 .user-avatar-wrapper.active {
-  background: #e0f2fe;
-  border-color: #0ea5e9;
+  background: rgba(255, 77, 45, 0.16);
+  border-color: #ff4d2d;
 }
 
 .user-avatar {
-  border: 2px solid #0ea5e9;
+  border: 1.5px solid #ff4d2d;
 }
 
 .avatar-name {
   width: 65px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
-  color: #1e293b;
+  color: #f5f3ee;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .dropdown-arrow {
-  font-size: 12px;
-  color: #64748b;
+  font-size: 11px;
+  color: #9ba6b7;
   transition: transform 0.2s;
 }
 
@@ -143,13 +143,13 @@ const handleCommand = (command: string) => {
   align-items: center;
   gap: 12px;
   padding: 16px;
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: #f7f4ed;
+  border-bottom: 1px solid rgba(20, 24, 31, 0.08);
   margin: -8px -8px 8px -8px;
 }
 
 .dropdown-avatar {
-  border: 2px solid #0ea5e9;
+  border: 2px solid #ff4d2d;
 }
 
 .dropdown-user-info {
@@ -158,8 +158,8 @@ const handleCommand = (command: string) => {
 }
 
 .dropdown-user-name {
-  font-weight: 600;
-  color: #1e293b;
+  font-weight: 700;
+  color: #14181f;
   margin-bottom: 4px;
   white-space: nowrap;
   overflow: hidden;
@@ -168,7 +168,7 @@ const handleCommand = (command: string) => {
 
 .dropdown-user-grade {
   font-size: 12px;
-  color: #64748b;
+  color: #5b6472;
 }
 
 .item-icon {
@@ -177,10 +177,10 @@ const handleCommand = (command: string) => {
 }
 
 .logout-item {
-  color: #ef4444 !important;
+  color: #ff4d2d !important;
 }
 
 .logout-item:hover {
-  background: #fef2f2 !important;
+  background: #fff2ee !important;
 }
 </style>

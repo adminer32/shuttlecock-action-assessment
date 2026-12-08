@@ -599,7 +599,7 @@ const isValidAvatarUrl = (url: string | null | undefined): boolean => {
 
 .student-card.active {
   background: #eff6ff;
-  border-color: #3b82f6;
+  border-color: #ff4d2d;
 }
 
 .student-card.graded {
@@ -747,7 +747,7 @@ const isValidAvatarUrl = (url: string | null | undefined): boolean => {
 
 .timeline-progress {
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  background: linear-gradient(90deg, #ff4d2d, #8b5cf6);
   border-radius: 3px;
 }
 

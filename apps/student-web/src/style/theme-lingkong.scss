@@ -1,0 +1,86 @@
+/* ============================================================
+ * 凌空 · 毽影（LINGKONG LAB）全局统一视觉系统
+ * 暗黑球场黑 (#0B0F14) × 朱砂羽色 (#FF4D2D) × 暖宣纸 (#F3EFE6) × 翡翠遥测 (#00E5A0)
+ * ============================================================ */
+
+:root {
+    --lk-obsidian: #0b0f14;
+    --lk-obsidian-2: #10151d;
+    --lk-obsidian-3: #141b24;
+    --lk-paper: #f3efe6;
+    --lk-paper-soft: #f7f4ed;
+    --lk-card: #ffffff;
+    --lk-ink: #14181f;
+    --lk-ink-muted: #5b6472;
+    --lk-vermilion: #ff4d2d;
+    --lk-vermilion-hover: #ff6042;
+    --lk-vermilion-soft: rgba(255, 77, 45, 0.12);
+    --lk-jade: #00e5a0;
+    --lk-border-light: rgba(20, 24, 31, 0.1);
+    --lk-border-dark: rgba(255, 255, 255, 0.1);
+
+    /* Element Plus 全局主色统一为朱砂红 */
+    --el-color-primary: #ff4d2d;
+    --el-color-primary-light-3: #ff7a61;
+    --el-color-primary-light-5: #ff9f8c;
+    --el-color-primary-light-7: #ffc4b8;
+    --el-color-primary-light-8: #ffd9d1;
+    --el-color-primary-light-9: #fff0ed;
+    --el-color-primary-dark-2: #df3a1c;
+}
+
+html,
+body {
+    background-color: var(--lk-paper);
+    color: var(--lk-ink);
+    font-family:
+        'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC',
+        system-ui, -apple-system, sans-serif;
+}
+
+/* Ant Design Vue 全局主色对齐朱砂红与墨黑 */
+.ant-btn-primary {
+    background-color: #ff4d2d !important;
+    border-color: #ff4d2d !important;
+}
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+    background-color: #ff6042 !important;
+    border-color: #ff6042 !important;
+}
+
+.ant-tabs-ink-bar {
+    background: #ff4d2d !important;
+}
+
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn,
+.ant-tabs-tab:hover {
+    color: #ff4d2d !important;
+}
+
+.ant-slider-track {
+    background-color: #ff4d2d !important;
+}
+
+.ant-slider-handle::after {
+    box-shadow: 0 0 0 2px #ff4d2d !important;
+}
+
+.ant-progress-circle-path {
+    stroke: #ff4d2d !important;
+}
+
+.ant-switch-checked {
+    background-color: #ff4d2d !important;
+}
+
+.ant-picker-calendar .ant-picker-cell-selected .ant-picker-cell-inner,
+.ant-picker-calendar .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner {
+    background: #ff4d2d !important;
+    color: #ffffff !important;
+}
+
+.ant-picker-calendar .ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner::before {
+    border-color: #ff4d2d !important;
+}

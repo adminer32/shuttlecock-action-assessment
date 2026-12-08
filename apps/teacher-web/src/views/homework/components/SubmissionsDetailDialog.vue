@@ -193,7 +193,7 @@ const handleViewFeedback = (submission: SubmissionVO) => {
 .student-avatar-small {
   width: 28px;
   height: 28px;
-  background: #0ea5e9;
+  background: #ff4d2d;
   color: white;
   border-radius: 50%;
   display: flex;
@@ -255,6 +255,6 @@ const handleViewFeedback = (submission: SubmissionVO) => {
 }
 
 .stat-item.rate .stat-value {
-  color: #0ea5e9;
+  color: #ff4d2d;
 }
 </style>

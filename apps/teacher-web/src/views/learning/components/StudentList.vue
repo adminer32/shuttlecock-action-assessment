@@ -106,20 +106,20 @@ const handleSelect = (student: Student) => {
 }
 
 .student-item.active {
-  background: var(--primary-light, #e0f2fe);
-  border-left-color: var(--primary-blue, #0ea5e9);
+  background: var(--primary-light, #fff0ed);
+  border-left-color: var(--primary-blue, #ff4d2d);
 }
 
 .student-avatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--primary-light, #e0f2fe);
+  background: var(--primary-light, #fff0ed);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .student-info {

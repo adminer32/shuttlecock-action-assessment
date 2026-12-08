@@ -67,7 +67,7 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   // 设置标题
   if (to.meta.title) {
-    document.title = (to.meta.title as string) + ' - 毽球智能平台';
+    document.title = (to.meta.title as string) + ' - 凌空 · 毽影';
   }
 
   // 检查是否需要鉴权

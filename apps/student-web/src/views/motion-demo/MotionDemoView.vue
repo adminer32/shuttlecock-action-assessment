@@ -876,7 +876,7 @@ const displayModeOption = [
     width: 100vw;
     display: flex;
     flex-direction: column;
-    background-color: #f3f5fb;
+    background-color: #f3efe6;
 
     .main {
         flex: 1;
@@ -930,9 +930,10 @@ const displayModeOption = [
             grid-area: box;
             position: relative;
             overflow: hidden;
-            box-shadow: $box-shadow;
-            border-radius: 10px;
-            background-color: #fff;
+            box-shadow: 0 16px 40px rgba(11, 15, 20, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            background-color: #0e131a;
 
             .mark {
                 position: absolute;
@@ -1017,13 +1018,12 @@ const displayModeOption = [
 
             .right-panel-box {
                 width: $leftWidth;
-                background: rgba(255, 255, 255, 0.9);
-                backdrop-filter: blur(20px);
+                background: #ffffff;
                 border-radius: 16px;
                 padding: 24px;
                 overflow-y: auto;
-                box-shadow: 0 8px 32px rgba(24, 144, 255, 0.12);
-                border: 1px solid rgba(24, 144, 255, 0.15);
+                box-shadow: 0 10px 28px rgba(20, 24, 31, 0.07);
+                border: 1px solid rgba(20, 24, 31, 0.1);
                 margin-right: $gap;
                 margin-top: $gap;
                 margin-bottom: $gap;
@@ -1037,27 +1037,26 @@ const displayModeOption = [
                     top: 0;
                     left: 0;
                     right: 0;
-                    height: 120px;
-                    background: linear-gradient(135deg, rgba(24, 144, 255, 0.08) 0%, rgba(105, 192, 255, 0.04) 100%);
+                    height: 110px;
+                    background: linear-gradient(135deg, rgba(255, 77, 45, 0.08) 0%, rgba(243, 239, 230, 0.25) 100%);
                     pointer-events: none;
                 }
 
                 .skill-name {
-                    font-size: 1.4rem;
-                    font-weight: 700;
+                    font-size: 1.35rem;
+                    font-weight: 800;
                     margin-bottom: 20px;
-                    color: #1890ff;
-                    border-bottom: 2px solid #1890ff;
+                    color: #14181f;
+                    border-bottom: 2.5px solid #ff4d2d;
                     padding-bottom: 12px;
                     position: relative;
                     z-index: 1;
-                    text-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
                 }
 
                 h4 {
                     font-size: 0.95rem;
-                    font-weight: 600;
-                    color: #333;
+                    font-weight: 700;
+                    color: #14181f;
                     margin: 16px 0 8px 0;
                     display: flex;
                     align-items: center;
@@ -1069,7 +1068,7 @@ const displayModeOption = [
                         content: '';
                         width: 4px;
                         height: 16px;
-                        background: linear-gradient(180deg, #1890ff 0%, #69c0ff 100%);
+                        background: #ff4d2d;
                         border-radius: 2px;
                     }
                 }
@@ -1077,12 +1076,12 @@ const displayModeOption = [
                 .skill-function,
                 .skill-point {
                     font-size: 0.9rem;
-                    color: #666;
+                    color: #495362;
                     line-height: 1.7;
                     padding: 12px 16px;
-                    background: linear-gradient(135deg, rgba(24, 144, 255, 0.06) 0%, rgba(105, 192, 255, 0.03) 100%);
+                    background: #f7f4ed;
                     border-radius: 10px;
-                    border-left: 3px solid #69c0ff;
+                    border-left: 3px solid #ff4d2d;
                     position: relative;
                     z-index: 1;
                 }
@@ -1095,15 +1094,15 @@ const displayModeOption = [
                     z-index: 1;
 
                     .skill-step {
-                        background: linear-gradient(135deg, rgba(24, 144, 255, 0.1) 0%, rgba(105, 192, 255, 0.05) 100%);
-                        border: 1px solid rgba(24, 144, 255, 0.15);
+                        background: #f7f4ed;
+                        border: 1px solid rgba(20, 24, 31, 0.08);
                         border-radius: 10px;
                         margin: 0;
                         padding: 12px 16px;
                         font-size: 0.88rem;
-                        color: #444;
+                        color: #2b3340;
                         line-height: 1.6;
-                        transition: all 0.3s;
+                        transition: all 0.22s ease;
                         position: relative;
                         padding-left: 40px;
 
@@ -1116,11 +1115,11 @@ const displayModeOption = [
                             transform: translateY(-50%);
                             width: 22px;
                             height: 22px;
-                            background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                            background: #ff4d2d;
                             border-radius: 50%;
                             color: #fff;
                             font-size: 0.75rem;
-                            font-weight: 600;
+                            font-weight: 700;
                             display: flex;
                             align-items: center;
                             justify-content: center;
@@ -1128,8 +1127,8 @@ const displayModeOption = [
 
                         &:hover {
                             transform: translateX(4px);
-                            background: linear-gradient(135deg, rgba(24, 144, 255, 0.15) 0%, rgba(105, 192, 255, 0.08) 100%);
-                            box-shadow: 0 4px 12px rgba(24, 144, 255, 0.15);
+                            border-color: rgba(255, 77, 45, 0.4);
+                            background: #fff5f2;
                         }
                     }
 
@@ -1145,9 +1144,10 @@ const displayModeOption = [
             justify-content: center;
             gap: 25px;
             padding: 20px;
-            box-shadow: $box-shadow;
-            background-color: #fff;
-            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(11, 15, 20, 0.14);
+            background-color: #10151d;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
             margin-bottom: $gap;
 
             .iconfont {
@@ -1157,21 +1157,21 @@ const displayModeOption = [
 
             .control-button {
                 border: none;
-                font-size: 1.6rem;
+                font-size: 1.5rem;
                 cursor: pointer;
-                color: #5488d6;
-                transition: transform 0.3s ease;
+                color: #ffffff;
+                transition: transform 0.2s ease, background-color 0.2s ease;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                background-color: #b7d8ff;
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+                background-color: #ff4d2d;
 
                 &:hover {
-                    transform: scale(1.3);
-                    background-color: #5488d6;
+                    transform: scale(1.08);
+                    background-color: #ff6042;
                     color: white;
                 }
             }

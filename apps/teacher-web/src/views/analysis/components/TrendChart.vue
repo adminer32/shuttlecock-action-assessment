@@ -89,7 +89,7 @@ const option = computed(() => ({
 
 .type-btn.active {
   background: white;
-  color: #0ea5e9;
+  color: #ff4d2d;
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 </style>

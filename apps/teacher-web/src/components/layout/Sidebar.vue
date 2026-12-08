@@ -30,9 +30,9 @@ const toggleFold = () => {
   <aside :class="['sidebar', { folded: isFolded }]">
     <div class="logo-area">
       <div class="logo-icon">
-        <img src="@/assets/images/logo.png" alt="翎翼毽球" />
+        <img src="@/assets/images/logo.png" alt="凌空 · 毽影" />
       </div>
-      <h2 v-show="!isFolded">翎翼毽球</h2>
+      <h2 v-show="!isFolded">凌空 · 毽影</h2>
       <span v-show="!isFolded" class="badge">教师端</span>
     </div>
 
@@ -66,11 +66,12 @@ const toggleFold = () => {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  border-right: 1px solid #f3f4f6;
+  background: #0b0f14;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
-  transition: all 0.5s ease;
-  overflow: visible; /* 修改这里：让按钮可以溢出容器 */
+  transition: width 0.35s ease;
+  overflow: visible;
+  z-index: 20;
 }
 
 .sidebar.folded {
@@ -82,38 +83,52 @@ const toggleFold = () => {
   align-items: center;
   gap: 10px;
   height: 70px;
-  padding: 0 20px;
-  border-bottom: 1px solid #f3f4f6;
+  padding: 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .logo-icon {
-  width: 35px;
-  height: 35px;
-  color: #0ea5e9;
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  background: #ffffff;
+  border-radius: 10px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .logo-area h2 {
-  font-size: 20px;
-  font-weight: 700;
-  color: #0ea5e9;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #f5f3ee;
   margin: 0;
   white-space: nowrap;
+  letter-spacing: 0.03em;
 }
 
 .badge {
-  padding: 4px 10px;
-  background: #e0f2fe;
-  color: #0ea5e9;
-  font-size: 12px;
-  border-radius: 9999px;
-  font-weight: 500;
+  margin-left: auto;
+  padding: 3px 8px;
+  background: rgba(255, 77, 45, 0.16);
+  border: 1px solid rgba(255, 77, 45, 0.35);
+  color: #ff795e;
+  font-size: 11px;
+  border-radius: 6px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .side-nav {
   flex: 1;
-  padding: 12px 0;
+  padding: 16px 10px;
 }
 
 .side-nav ul {
@@ -122,11 +137,11 @@ const toggleFold = () => {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .nav-item {
-  height: 54px;
+  height: 50px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -137,28 +152,34 @@ const toggleFold = () => {
   padding-left: 12px;
   height: 100%;
   border-left: 3px solid transparent;
-  color: #64748b;
+  border-radius: 10px;
+  color: #9ba6b7;
   transition: all 0.2s ease;
   gap: 12px;
 }
 
 .nav-content:hover {
-  background-color: #f9fafb;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
 }
 
 .nav-item.active .nav-content {
-  border-left-color: #0ea5e9;
-  color: #0ea5e9;
-  font-weight: 600;
-  background-color: #f0f9ff;
+  border-left-color: #ff4d2d;
+  color: #ffffff;
+  font-weight: 700;
+  background-color: rgba(255, 77, 45, 0.14);
+}
+
+.nav-item.active .nav-icon {
+  color: #ff6042;
 }
 
 .nav-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 39px;
-  height: 39px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
 }
 
@@ -170,41 +191,43 @@ const toggleFold = () => {
 .stretch-btn {
   position: absolute;
   top: 50%;
-  right: -20px; /* 按钮中心点距离右侧-20px */
+  right: -16px;
   transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  background: #ffffff;
-  border: 1px solid #f3f4f6;
+  width: 32px;
+  height: 32px;
+  background: #141b24;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all 0.35s ease-in-out;
-  z-index: 10;
-  /* 添加这些样式来确保按钮完全可见 */
-  margin-right: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: all 0.25s ease;
+  z-index: 25;
   pointer-events: auto;
 }
 
 .stretch-btn:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border-color: #ff4d2d;
+  background: #ff4d2d;
+}
+
+.stretch-btn:hover .stretch-icon {
+  color: #ffffff;
 }
 
 .stretch-icon {
-  color: #64748b;
-  font-size: 14px;
-  transition: transform 0.3s ease;
+  color: #9ba6b7;
+  font-size: 11px;
+  transition: transform 0.3s ease, color 0.2s ease;
 }
 
 .stretch-icon.rotated {
   transform: rotate(180deg);
 }
 
-/* 当侧边栏折叠时，调整按钮的位置 */
 .sidebar.folded .stretch-btn {
-  right: -20px; /* 保持相同的位置，确保按钮完全显示 */
+  right: -16px;
 }
 </style>

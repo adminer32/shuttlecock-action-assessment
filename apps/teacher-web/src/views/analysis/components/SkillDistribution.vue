@@ -151,7 +151,7 @@ const handleMouseOut = () => {
 .action-avg {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #0ea5e9;
+  color: #ff4d2d;
 }
 
 .action-bar-wrapper {
@@ -163,7 +163,7 @@ const handleMouseOut = () => {
 
 .action-bar {
   height: 100%;
-  background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%);
+  background: linear-gradient(90deg, #ff795e 0%, #ff4d2d 100%);
   border-radius: 4px;
   transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }

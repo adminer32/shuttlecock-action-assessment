@@ -307,8 +307,8 @@ const handleExport = (homework: HomeworkListVO) => {
 .class-badge {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #0ea5e9;
-  background: #e0f2fe;
+  color: #ff4d2d;
+  background: #fff0ed;
   padding: 4px 12px;
   border-radius: 12px;
 }
@@ -337,7 +337,7 @@ const handleExport = (homework: HomeworkListVO) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e0f2fe;
+  background: #fff0ed;
   border-radius: 50%;
 }
 

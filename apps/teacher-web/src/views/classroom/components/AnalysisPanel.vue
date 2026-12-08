@@ -328,14 +328,14 @@ export default {
 }
 
 .tab-btn:hover {
-  border-color: var(--primary-blue, #0ea5e9);
-  color: var(--primary-blue, #0ea5e9);
+  border-color: var(--primary-blue, #ff4d2d);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .tab-btn.active {
-  background: var(--primary-light, #e0f2fe);
-  border-color: var(--primary-blue, #0ea5e9);
-  color: var(--primary-blue, #0ea5e9);
+  background: var(--primary-light, #fff0ed);
+  border-color: var(--primary-blue, #ff4d2d);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .tab-count {
@@ -346,7 +346,7 @@ export default {
 }
 
 .tab-btn.active .tab-count {
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
   color: white;
 }
 
@@ -384,7 +384,7 @@ export default {
 
 .result-card:hover {
   background: var(--hover-bg, #f1f5f9);
-  border-color: var(--primary-blue, #0ea5e9);
+  border-color: var(--primary-blue, #ff4d2d);
   transform: translateX(4px);
 }
 
@@ -441,7 +441,7 @@ export default {
 .suggestion-item svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .jump-hint {
@@ -449,13 +449,13 @@ export default {
   align-items: center;
   gap: 4px;
   font-size: 0.75rem;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
   font-weight: 500;
 }
 
 .summary-section {
   padding: 16px;
-  background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+  background: linear-gradient(135deg, #fff0ed 0%, #fff5f2 100%);
   border-radius: 12px;
   flex-shrink: 0;
 }
@@ -467,7 +467,7 @@ export default {
   font-size: 0.9rem;
   font-weight: 600;
   margin: 0 0 10px 0;
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .summary-section p {
@@ -532,6 +532,6 @@ export default {
 }
 
 .panel-content::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-blue, #0ea5e9);
+  background: var(--primary-blue, #ff4d2d);
 }
 </style>

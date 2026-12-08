@@ -679,12 +679,12 @@ watch(recommendedAction, () => {
             .video-player-box {
                 border-radius: 16px;
                 background-color: #fff;
-                box-shadow: 0 4px 24px rgba(24, 144, 255, 0.1);
+                box-shadow: 0 4px 24px rgba(255, 77, 45, 0.1);
                 overflow: hidden;
 
                 .video-info {
                     padding: 16px 20px;
-                    background: linear-gradient(180deg, rgba(24, 144, 255, 0.06) 0%, #fff 100%);
+                    background: linear-gradient(180deg, rgba(255, 77, 45, 0.06) 0%, #fff 100%);
                     border-top: 1px solid #f0f0f0;
 
                     .title-row {
@@ -702,7 +702,7 @@ watch(recommendedAction, () => {
                         }
 
                         .collect-btn {
-                            background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                            background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                             border: none;
                             color: white;
                             font-size: 14px;
@@ -714,11 +714,11 @@ watch(recommendedAction, () => {
                             display: flex;
                             align-items: center;
                             gap: 6px;
-                            box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+                            box-shadow: 0 4px 12px rgba(255, 77, 45, 0.3);
 
                             &:hover {
                                 transform: translateY(-2px);
-                                box-shadow: 0 6px 16px rgba(24, 144, 255, 0.4);
+                                box-shadow: 0 6px 16px rgba(255, 77, 45, 0.4);
                             }
 
                             &:active {
@@ -798,7 +798,7 @@ watch(recommendedAction, () => {
 
                                 .progress-filled {
                                     height: 100%;
-                                    background: linear-gradient(90deg, #1890ff, #69c0ff);
+                                    background: linear-gradient(90deg, #ff4d2d, #ff795e);
                                     border-radius: 3px;
                                 }
 
@@ -811,7 +811,7 @@ watch(recommendedAction, () => {
                                     height: 16px;
                                     background: white;
                                     border-radius: 50%;
-                                    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.5);
+                                    box-shadow: 0 2px 8px rgba(255, 77, 45, 0.5);
                                     opacity: 0;
                                     transition: opacity 0.2s;
                                 }
@@ -1142,7 +1142,7 @@ watch(recommendedAction, () => {
                     }
 
                     .legend-dot.self {
-                        background-color: #409EFF;
+                        background-color: #ff4d2d;
                     }
 
                     .legend-dot.avg {
@@ -1160,8 +1160,8 @@ watch(recommendedAction, () => {
                         .loading-spinner {
                             width: 32px;
                             height: 32px;
-                            border: 3px solid rgba(24, 144, 255, 0.2);
-                            border-top-color: #1890ff;
+                            border: 3px solid rgba(255, 77, 45, 0.2);
+                            border-top-color: #ff4d2d;
                             border-radius: 50%;
                             animation: spin 1s linear infinite;
                             margin-bottom: 12px;
@@ -1178,8 +1178,8 @@ watch(recommendedAction, () => {
                         align-items: flex-start;
                         gap: 12px;
                         padding: 16px;
-                        background: linear-gradient(135deg, rgba(24, 144, 255, 0.08) 0%, rgba(24, 144, 255, 0.02) 100%);
-                        border: 1px solid rgba(24, 144, 255, 0.2);
+                        background: linear-gradient(135deg, rgba(255, 77, 45, 0.08) 0%, rgba(255, 77, 45, 0.02) 100%);
+                        border: 1px solid rgba(255, 77, 45, 0.2);
                         border-radius: 12px;
                         margin-bottom: 16px;
 
@@ -1200,7 +1200,7 @@ watch(recommendedAction, () => {
 
                             .recommendation-score {
                                 font-size: 13px;
-                                color: #1890ff;
+                                color: #ff4d2d;
                                 font-weight: 500;
                                 margin-bottom: 4px;
                             }

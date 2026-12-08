@@ -1424,7 +1424,7 @@ body.dark-mode {
 /* ===== 基础样式 ===== */
 .learning-analysis-view {
   min-height: 100%;
-  background-color: #f5f9fe;
+  background-color: #f3efe6;
   padding: 20px;
   box-sizing: border-box;
 }
@@ -1450,7 +1450,7 @@ body.dark-mode {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background-color: #1890ff;
+  background-color: #ff4d2d;
   color: white;
   display: flex;
   align-items: center;
@@ -1739,9 +1739,9 @@ body.dark-mode {
   }
 
   &.active {
-    background-color: #1890ff;
+    background-color: #ff4d2d;
     color: #ffffff;
-    border-color: #1890ff;
+    border-color: #ff4d2d;
   }
 }
 
@@ -1755,7 +1755,7 @@ body.dark-mode {
 }
 
 .legend-dot.class {
-  background-color: #1890ff;
+  background-color: #ff4d2d;
 }
 
 .legend-dot.homework {
@@ -1763,7 +1763,7 @@ body.dark-mode {
 }
 
 .legend-dot.self {
-  background-color: #409EFF;
+  background-color: #ff4d2d;
 }
 
 .legend-dot.avg {
@@ -1912,7 +1912,7 @@ body.dark-mode {
     align-items: center;
     gap: 6px;
     padding: 10px 18px;
-    background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+    background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
     color: white;
     border: none;
     border-radius: 8px;
@@ -1920,7 +1920,7 @@ body.dark-mode {
     font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(255, 77, 45, 0.3);
     
     .btn-icon {
       font-size: 16px;
@@ -1929,7 +1929,7 @@ body.dark-mode {
     
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(24, 144, 255, 0.4);
+      box-shadow: 0 6px 16px rgba(255, 77, 45, 0.4);
     }
   }
 }
@@ -1959,7 +1959,7 @@ body.dark-mode {
   
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(24, 144, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(255, 77, 45, 0.12);
     border-color: #93c5fd;
   }
   
@@ -2043,15 +2043,15 @@ body.dark-mode {
     justify-content: space-between;
     align-items: center;
     padding: 8px 16px;
-    background: rgba(24, 144, 255, 0.08);
+    background: rgba(255, 77, 45, 0.08);
     cursor: pointer;
     font-size: 12px;
-    color: #1890ff;
-    border-top: 1px solid rgba(24, 144, 255, 0.1);
+    color: #ff4d2d;
+    border-top: 1px solid rgba(255, 77, 45, 0.1);
     transition: all 0.2s ease;
     
     &:hover {
-      background: rgba(24, 144, 255, 0.15);
+      background: rgba(255, 77, 45, 0.15);
     }
     
     .history-label {
@@ -2084,7 +2084,7 @@ body.dark-mode {
       }
       
       &:hover {
-        background: #f0f7ff;
+        background: #f3efe6;
       }
       
       &.active {
@@ -2092,7 +2092,7 @@ body.dark-mode {
         border: 1px solid #93c5fd;
         
         .history-score {
-          color: #1890ff;
+          color: #ff4d2d;
           font-weight: 600;
         }
       }
@@ -2448,7 +2448,7 @@ body.dark-mode {
     height: 30px;
     padding: 5px;
     font-size: 16px;
-    background-color: #1890ff;
+    background-color: #ff4d2d;
 
 }
 
@@ -2552,12 +2552,12 @@ body.dark-mode {
 }
 
 .btn-export {
-  background-color: #1890ff;
+  background-color: #ff4d2d;
   color: white;
 }
 
 .btn-export:hover {
-  background-color: #40a9ff;
+  background-color: #ff6042;
 }
 
 .btn-share {
@@ -2729,7 +2729,7 @@ body.dark-mode {
       font-weight: bold;
       text-align: center;
       margin-bottom: 16px;
-      color: #1890ff;
+      color: #ff4d2d;
       font-family: monospace;
     }
     
@@ -2750,7 +2750,7 @@ body.dark-mode {
       
       .progress-bar {
         height: 100%;
-        background-color: #1890ff;
+        background-color: #ff4d2d;
         border-radius: 4px;
         transition: width 0.3s ease;
       }
@@ -2789,11 +2789,11 @@ body.dark-mode {
         }
         
         &.stop-btn {
-          background-color: #1890ff;
+          background-color: #ff4d2d;
           color: #ffffff;
           
           &:hover {
-            background-color: #40a9ff;
+            background-color: #ff6042;
           }
           
           &.disabled {
@@ -2836,11 +2836,11 @@ body.dark-mode {
         text-align: center;
         
         &.ai-classroom-btn {
-          background-color: #1890ff;
+          background-color: #ff4d2d;
           color: #ffffff;
           
           &:hover {
-            background-color: #40a9ff;
+            background-color: #ff6042;
           }
         }
         

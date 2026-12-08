@@ -290,6 +290,9 @@ const loadPracticeRecords = async () => {
         const result = await getMotionAssessmentHistoryListApi();
         if (result.status === 'success') {
             practiceRecords.value = result.data.records;
+            if (!currentAnalysis.taskId && practiceRecords.value.length > 0 && currentActions.value.length === 0) {
+                loadLastHistoryResult();
+            }
         }
     } catch (error) {
         console.error('加载训练历史记录失败:', error);
@@ -2240,7 +2243,7 @@ onUnmounted(() => {
                             left: -1px;
                             width: 24px;
                             height: 24px;
-                            background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                            background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                             border-radius: 12px 0 12px 0;
                             display: flex;
                             align-items: center;
@@ -2266,7 +2269,7 @@ onUnmounted(() => {
 
                             .selected-action-tag {
                                 font-size: 11px;
-                                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                                background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                                 color: white;
                                 padding: 3px 10px;
                                 border-radius: 10px;
@@ -2300,14 +2303,14 @@ onUnmounted(() => {
                                     left: 0;
                                     right: 0;
                                     height: 2px;
-                                    background: linear-gradient(90deg, #1890ff 0%, #69c0ff 100%);
+                                    background: linear-gradient(90deg, #ff4d2d 0%, #ff795e 100%);
                                     transform: scaleX(0);
                                     transition: transform 0.2s ease;
                                 }
 
                                 &:hover {
                                     transform: translateY(-1px);
-                                    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.12);
+                                    box-shadow: 0 4px 12px rgba(255, 77, 45, 0.12);
                                     border-color: #93c5fd;
                                     background: #ffffff;
                                     
@@ -2317,9 +2320,9 @@ onUnmounted(() => {
                                 }
 
                                 &.active {
-                                    background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                                    background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                                     border-color: transparent;
-                                    box-shadow: 0 3px 12px rgba(24, 144, 255, 0.3);
+                                    box-shadow: 0 3px 12px rgba(255, 77, 45, 0.3);
 
                                     .action-index {
                                         background: rgba(255, 255, 255, 0.3);
@@ -2342,7 +2345,7 @@ onUnmounted(() => {
                                     justify-content: center;
                                     font-size: 10px;
                                     font-weight: 700;
-                                    color: #1890ff;
+                                    color: #ff4d2d;
                                     margin-bottom: 4px;
                                 }
 
@@ -2384,7 +2387,7 @@ onUnmounted(() => {
                                     transition: all 0.2s ease;
 
                                     &:hover {
-                                        box-shadow: 0 3px 10px rgba(24, 144, 255, 0.08);
+                                        box-shadow: 0 3px 10px rgba(255, 77, 45, 0.08);
                                         transform: translateY(-1px);
                                         background: #ffffff;
                                     }
@@ -2630,12 +2633,12 @@ onUnmounted(() => {
                         }
 
                         &::-webkit-scrollbar-thumb {
-                            background: rgba(24, 144, 255, 0.3);
+                            background: rgba(255, 77, 45, 0.3);
                             border-radius: 3px;
                         }
 
                         &::-webkit-scrollbar-thumb:hover {
-                            background: rgba(24, 144, 255, 0.5);
+                            background: rgba(255, 77, 45, 0.5);
                         }
 
                         .records-list {
@@ -2650,21 +2653,21 @@ onUnmounted(() => {
                                 padding: 14px 16px;
                                 background: rgba(255, 255, 255, 0.98);
                                 border-radius: 12px;
-                                box-shadow: 0 2px 12px rgba(24, 144, 255, 0.08);
-                                border: 1px solid rgba(24, 144, 255, 0.1);
+                                box-shadow: 0 2px 12px rgba(255, 77, 45, 0.08);
+                                border: 1px solid rgba(255, 77, 45, 0.1);
                                 cursor: pointer;
                                 transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
                                 &:hover {
                                     transform: translateX(4px);
-                                    box-shadow: 0 6px 20px rgba(24, 144, 255, 0.15);
-                                    border-color: rgba(24, 144, 255, 0.25);
+                                    box-shadow: 0 6px 20px rgba(255, 77, 45, 0.15);
+                                    border-color: rgba(255, 77, 45, 0.25);
                                 }
 
                                 .record-icon {
                                     width: 40px;
                                     height: 40px;
-                                    background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                                    background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                                     border-radius: 10px;
                                     display: flex;
                                     align-items: center;
@@ -2698,7 +2701,7 @@ onUnmounted(() => {
                                     font-size: 16px;
                                     font-weight: 700;
                                     padding: 4px 12px;
-                                    background: rgba(24, 144, 255, 0.1);
+                                    background: rgba(255, 77, 45, 0.1);
                                     border-radius: 20px;
                                 }
                             }

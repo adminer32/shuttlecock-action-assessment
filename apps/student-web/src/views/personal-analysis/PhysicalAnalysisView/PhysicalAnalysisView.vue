@@ -528,7 +528,7 @@ onMounted(() => {
 <style scoped lang="scss">
 .physical-analysis-view {
   padding: 24px;
-  background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 50%, #f0f7ff 100%);
+  background: linear-gradient(180deg, #f3efe6 0%, #ffffff 50%, #f3efe6 100%);
   min-height: 100%;
 }
 
@@ -563,13 +563,13 @@ onMounted(() => {
   border-radius: 12px;
   padding: 14px 10px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(24, 144, 255, 0.06);
-  border: 1px solid rgba(24, 144, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(255, 77, 45, 0.06);
+  border: 1px solid rgba(255, 77, 45, 0.08);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(24, 144, 255, 0.12);
+    box-shadow: 0 12px 32px rgba(255, 77, 45, 0.12);
     border-color: var(--accent-color);
     
     .metric-glow {
@@ -936,7 +936,7 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   padding: 6px;
-  background: linear-gradient(135deg, #f8fafc 0%, #f0f7ff 100%);
+  background: linear-gradient(135deg, #f8fafc 0%, #f3efe6 100%);
   border-radius: 8px;
   gap: 2px;
 }
@@ -965,7 +965,7 @@ onMounted(() => {
   background: #ffffff;
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 4px 20px rgba(24, 144, 255, 0.06);
+  box-shadow: 0 4px 20px rgba(255, 77, 45, 0.06);
   border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
@@ -1041,7 +1041,7 @@ onMounted(() => {
   background: #ffffff;
   border-radius: 16px;
   padding: 16px;
-  box-shadow: 0 2px 12px rgba(24, 144, 255, 0.06);
+  box-shadow: 0 2px 12px rgba(255, 77, 45, 0.06);
   border: 1px solid #e2e8f0;
   
   h3 {
@@ -1070,7 +1070,7 @@ onMounted(() => {
   width: 48px;
   height: 48px;
   border: 4px solid #e2e8f0;
-  border-top-color: #1890ff;
+  border-top-color: #ff4d2d;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }

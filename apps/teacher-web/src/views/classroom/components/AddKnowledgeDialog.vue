@@ -235,8 +235,8 @@ function formatFileSize(bytes: number): string {
 }
 
 .upload-area:hover {
-  border-color: var(--primary-blue, #0ea5e9);
-  background: var(--primary-light, #e0f2fe);
+  border-color: var(--primary-blue, #ff4d2d);
+  background: var(--primary-light, #fff0ed);
 }
 
 .upload-icon {
@@ -273,7 +273,7 @@ function formatFileSize(bytes: number): string {
 }
 
 .file-info svg {
-  color: var(--primary-blue, #0ea5e9);
+  color: var(--primary-blue, #ff4d2d);
 }
 
 .file-details {

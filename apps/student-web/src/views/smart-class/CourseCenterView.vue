@@ -614,10 +614,8 @@ onUnmounted(() => {
                     <div class="modal-header">
                         <div class="header-content">
                             <span class="iconfont icon-mind-map"></span>
-                            <div class="header-text">
-                                <h2>毽球知识导图</h2>
-                                <p>点击节点跳转视频课程</p>
-                            </div>
+                            <h2>毽球知识导图</h2>
+                            <span class="header-hint-pill">点击节点跳转视频课程</span>
                         </div>
                         <button class="close-btn" @click="closeMindMap">
                             <span class="iconfont icon-close"></span>
@@ -636,7 +634,7 @@ onUnmounted(() => {
 .course-center-view {
     height: 100vh;
     overflow: hidden;
-    background: linear-gradient(180deg, #f0f7ff 0%, #e6f0ff 100%);
+    background: linear-gradient(180deg, #f3efe6 0%, #ebe5d9 100%);
     position: relative;
 
     .main-content {
@@ -661,7 +659,7 @@ onUnmounted(() => {
         }
 
         &::-webkit-scrollbar-thumb {
-            background: rgba(24, 144, 255, 0.2);
+            background: rgba(255, 77, 45, 0.2);
             border-radius: 3px;
         }
 
@@ -672,8 +670,8 @@ onUnmounted(() => {
             background: #fff;
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 4px 24px rgba(24, 144, 255, 0.1);
-            border: 1px solid rgba(24, 144, 255, 0.1);
+            box-shadow: 0 4px 24px rgba(255, 77, 45, 0.1);
+            border: 1px solid rgba(255, 77, 45, 0.1);
             transition: all 0.4s ease;
             min-height: 0;
             height: 100%;
@@ -714,12 +712,12 @@ onUnmounted(() => {
                         align-items: center;
                         gap: 8px;
                         padding: 10px 18px;
-                        background: rgba(24, 144, 255, 0.9);
+                        background: rgba(255, 77, 45, 0.9);
                         backdrop-filter: blur(10px);
                         border-radius: 25px;
                         cursor: pointer;
                         transition: all 0.3s ease;
-                        box-shadow: 0 4px 20px rgba(24, 144, 255, 0.4);
+                        box-shadow: 0 4px 20px rgba(255, 77, 45, 0.4);
 
                         .icon-mind-map {
                             font-size: 18px;
@@ -733,16 +731,16 @@ onUnmounted(() => {
                         }
 
                         &:hover {
-                            background: rgba(24, 144, 255, 1);
+                            background: rgba(255, 77, 45, 1);
                             transform: scale(1.05);
-                            box-shadow: 0 6px 25px rgba(24, 144, 255, 0.5);
+                            box-shadow: 0 6px 25px rgba(255, 77, 45, 0.5);
                         }
                     }
                 }
 
                 .video-info-bar {
                     padding: 16px 20px;
-                    background: linear-gradient(180deg, rgba(24, 144, 255, 0.06) 0%, #fff 100%);
+                    background: linear-gradient(180deg, rgba(255, 77, 45, 0.06) 0%, #fff 100%);
                     border-top: 1px solid #f0f0f0;
 
                     .video-info {
@@ -750,7 +748,7 @@ onUnmounted(() => {
 
                         .category-tag {
                             display: inline-block;
-                            background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                            background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                             color: #fff;
                             font-size: 11px;
                             font-weight: 600;
@@ -804,7 +802,7 @@ onUnmounted(() => {
 
                             .progress-text {
                                 font-size: 12px;
-                                color: #1890ff;
+                                color: #ff4d2d;
                                 font-weight: 600;
                                 min-width: 50px;
                                 text-align: right;
@@ -846,7 +844,7 @@ onUnmounted(() => {
                             color: #666;
 
                             &.active {
-                                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                                background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                                 color: #fff;
                             }
 
@@ -893,8 +891,8 @@ onUnmounted(() => {
                         .analyzing-spinner {
                             width: 48px;
                             height: 48px;
-                            border: 4px solid rgba(24, 144, 255, 0.2);
-                            border-top-color: #1890ff;
+                            border: 4px solid rgba(255, 77, 45, 0.2);
+                            border-top-color: #ff4d2d;
                             border-radius: 50%;
                             animation: spin 1s linear infinite;
                             margin-bottom: 16px;
@@ -921,7 +919,7 @@ onUnmounted(() => {
                     .start-analysis-btn {
                         margin-top: 16px;
                         padding: 12px 24px;
-                        background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                        background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
                         border: none;
                         border-radius: 24px;
                         color: #fff;
@@ -929,11 +927,11 @@ onUnmounted(() => {
                         font-weight: 600;
                         cursor: pointer;
                         transition: all 0.3s ease;
-                        box-shadow: 0 4px 16px rgba(24, 144, 255, 0.3);
+                        box-shadow: 0 4px 16px rgba(255, 77, 45, 0.3);
 
                         &:hover {
                             transform: translateY(-2px);
-                            box-shadow: 0 6px 20px rgba(24, 144, 255, 0.4);
+                            box-shadow: 0 6px 20px rgba(255, 77, 45, 0.4);
                         }
 
                         &:active {
@@ -952,7 +950,7 @@ onUnmounted(() => {
                     }
 
                     &::-webkit-scrollbar-thumb {
-                        background: rgba(24, 144, 255, 0.2);
+                        background: rgba(255, 77, 45, 0.2);
                         border-radius: 2px;
                     }
 
@@ -983,7 +981,7 @@ onUnmounted(() => {
                         .folder-count {
                             font-size: 11px;
                             background: #e6f4ff;
-                            color: #1890ff;
+                            color: #ff4d2d;
                             padding: 2px 8px;
                             border-radius: 10px;
                         }
@@ -1017,8 +1015,8 @@ onUnmounted(() => {
                             }
 
                             &.active {
-                                background: #f0f7ff;
-                                border-color: rgba(24, 144, 255, 0.3);
+                                background: #f3efe6;
+                                border-color: rgba(255, 77, 45, 0.3);
 
                                 .item-indicator {
                                     display: block;
@@ -1033,7 +1031,7 @@ onUnmounted(() => {
                                 transform: translateY(-50%);
                                 width: 3px;
                                 height: 50%;
-                                background: linear-gradient(180deg, #1890ff, #69c0ff);
+                                background: linear-gradient(180deg, #ff4d2d, #ff795e);
                                 border-radius: 0 3px 3px 0;
                             }
 
@@ -1051,7 +1049,7 @@ onUnmounted(() => {
 
                                 .play-icon {
                                     font-size: 16px;
-                                    color: rgba(24, 144, 255, 0.6);
+                                    color: rgba(255, 77, 45, 0.6);
                                 }
 
                                 .video-progress-bar {
@@ -1064,7 +1062,7 @@ onUnmounted(() => {
 
                                     .progress-fill {
                                         height: 100%;
-                                        background: linear-gradient(90deg, #1890ff, #52c41a);
+                                        background: linear-gradient(90deg, #ff4d2d, #52c41a);
                                         transition: width 0.3s ease;
                                     }
                                 }
@@ -1096,7 +1094,7 @@ onUnmounted(() => {
 
                                     .item-progress {
                                         font-size: 11px;
-                                        color: #1890ff;
+                                        color: #ff4d2d;
                                         font-weight: 500;
                                     }
                                 }
@@ -1159,7 +1157,7 @@ onUnmounted(() => {
     .mind-map-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(24, 144, 255, 0.3);
+        background: rgba(255, 77, 45, 0.3);
         backdrop-filter: blur(10px);
         display: flex;
         align-items: center;
@@ -1173,9 +1171,9 @@ onUnmounted(() => {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(20px);
             border-radius: 24px;
-            border: 1px solid rgba(24, 144, 255, 0.2);
+            border: 1px solid rgba(255, 77, 45, 0.2);
             box-shadow: 
-                0 8px 40px rgba(24, 144, 255, 0.15),
+                0 8px 40px rgba(255, 77, 45, 0.15),
                 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
             display: flex;
             flex-direction: column;
@@ -1186,7 +1184,7 @@ onUnmounted(() => {
                 justify-content: space-between;
                 align-items: center;
                 padding: 20px 28px;
-                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+                background: linear-gradient(135deg, #ff4d2d 0%, #ff795e 100%);
 
                 .header-content {
                     display: flex;
@@ -1198,19 +1196,20 @@ onUnmounted(() => {
                         color: #fff;
                     }
 
-                    .header-text {
-                        h2 {
-                            margin: 0;
-                            font-size: 20px;
-                            font-weight: 700;
-                            color: #fff;
-                        }
+                    h2 {
+                        margin: 0;
+                        font-size: 19px;
+                        font-weight: 700;
+                        color: #fff;
+                    }
 
-                        p {
-                            margin: 2px 0 0 0;
-                            font-size: 12px;
-                            color: rgba(255, 255, 255, 0.8);
-                        }
+                    .header-hint-pill {
+                        padding: 4px 10px;
+                        border-radius: 999px;
+                        background: rgba(255, 255, 255, 0.2);
+                        font-size: 12px;
+                        font-weight: 600;
+                        color: #ffffff;
                     }
                 }
 
@@ -1247,7 +1246,7 @@ onUnmounted(() => {
                     height: 100%;
                     background: #fafcff;
                     border-radius: 16px;
-                    border: 1px solid rgba(24, 144, 255, 0.1);
+                    border: 1px solid rgba(255, 77, 45, 0.1);
                 }
             }
         }

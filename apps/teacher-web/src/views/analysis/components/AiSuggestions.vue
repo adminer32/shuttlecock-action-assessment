@@ -39,7 +39,7 @@ defineProps<{
 
 <style scoped>
 .ai-suggestions {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  background: linear-gradient(135deg, #fff5f2 0%, #fff0ed 100%);
   border: 1px solid #bae6fd;
 }
 

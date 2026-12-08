@@ -4,6 +4,7 @@ import vSlideIn from '@/directives/vSlideIn';
 import vDrag from '@/directives/vDrag';
 import vSizeOb from '@/directives/vSizeOb';
 import { i18n } from '@/i18n';
+import '@/style/theme-lingkong.scss';
 import App from './App.vue';
 import router from './router';
 

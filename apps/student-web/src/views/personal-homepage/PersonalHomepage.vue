@@ -84,7 +84,7 @@ const scrollTo = (index: number) => {
                     </div>
                     <div class="user-info">
                         <div class="user-name">{{ userStore.myInfo.name || '未设置昵称' }}</div>
-                        <div class="user-code">{{ userStore.myInfo.code }}</div>
+                        <span v-if="userStore.myInfo.code" class="user-code-pill">ID · {{ userStore.myInfo.code }}</span>
                     </div>
                 </div>
 
@@ -105,7 +105,6 @@ const scrollTo = (index: number) => {
                             </div>
                             <div class="menu-info">
                                 <span class="menu-text">{{ option.label }}</span>
-                                <span class="menu-desc">{{ option.description }}</span>
                             </div>
                             <div class="active-indicator"></div>
                         </div>
@@ -115,7 +114,7 @@ const scrollTo = (index: number) => {
                 <div class="sidebar-footer">
                     <div class="footer-decoration"></div>
                     <div class="footer-text">
-                        <span>翎翼毽球</span>
+                        <span>凌空 · 毽影 · LINGKONG LAB</span>
                     </div>
                 </div>
             </div>
@@ -171,7 +170,7 @@ const scrollTo = (index: number) => {
     flex-direction: column;
     height: 100vh;
     overflow: hidden;
-    background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+    background: #f3efe6;
 
     .main {
         flex: 1;
@@ -181,14 +180,13 @@ const scrollTo = (index: number) => {
 
         .sidebar {
             width: 280px;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            border-right: 1px solid rgba(24, 144, 255, 0.1);
+            background: #10151d;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
-            box-shadow: 4px 0 24px rgba(24, 144, 255, 0.08);
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.16);
 
             .sidebar-decoration {
                 position: absolute;
@@ -202,20 +200,21 @@ const scrollTo = (index: number) => {
                 .decoration-circle {
                     position: absolute;
                     border-radius: 50%;
-                    background: linear-gradient(135deg, rgba(24, 144, 255, 0.15) 0%, rgba(105, 192, 255, 0.08) 100%);
-                    
+                    background: radial-gradient(circle, rgba(255, 77, 45, 0.2) 0%, transparent 70%);
+
                     &.circle-1 {
                         width: 180px;
                         height: 180px;
                         top: -60px;
                         right: -60px;
                     }
-                    
+
                     &.circle-2 {
                         width: 120px;
                         height: 120px;
                         top: 80px;
                         left: -40px;
+                        background: radial-gradient(circle, rgba(0, 229, 160, 0.12) 0%, transparent 70%);
                     }
                 }
             }
@@ -227,21 +226,23 @@ const scrollTo = (index: number) => {
                 padding: 32px 24px;
                 position: relative;
                 z-index: 1;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 
                 .user-avatar {
                     width: 80px;
                     height: 80px;
                     border-radius: 50%;
                     overflow: hidden;
-                    border: 3px solid #fff;
-                    box-shadow: 0 4px 20px rgba(24, 144, 255, 0.25);
-                    margin-bottom: 16px;
+                    border: 2.5px solid #ff4d2d;
+                    box-shadow: 0 8px 24px rgba(255, 77, 45, 0.28);
+                    margin-bottom: 14px;
 
                     :deep(.upload-avatar) {
                         width: 100%;
                         height: 100%;
-                        
-                        img, video {
+
+                        img,
+                        video {
                             width: 100%;
                             height: 100%;
                             object-fit: cover;
@@ -250,25 +251,34 @@ const scrollTo = (index: number) => {
                 }
 
                 .user-info {
-                    text-align: center;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 8px;
 
                     .user-name {
-                        font-size: 17px;
-                        font-weight: 600;
-                        color: #333;
-                        margin-bottom: 4px;
+                        font-size: 16.5px;
+                        font-weight: 700;
+                        color: #f5f3ee;
                     }
 
-                    .user-code {
-                        font-size: 12px;
-                        color: #999;
+                    .user-code-pill {
+                        display: inline-block;
+                        padding: 3px 10px;
+                        border-radius: 999px;
+                        background: rgba(255, 77, 45, 0.14);
+                        border: 1px solid rgba(255, 77, 45, 0.3);
+                        font-size: 11.5px;
+                        font-family: ui-monospace, monospace;
+                        color: #ff8c73;
+                        letter-spacing: 0.04em;
                     }
                 }
             }
 
             .sidebar-menu {
                 flex: 1;
-                padding: 16px 16px;
+                padding: 16px 14px;
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
@@ -277,76 +287,54 @@ const scrollTo = (index: number) => {
 
                 .menu-item {
                     position: relative;
-                    border-radius: 14px;
+                    border-radius: 12px;
                     overflow: hidden;
                     cursor: pointer;
-                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                    animation: slideIn 0.4s ease backwards;
-                    animation-delay: var(--delay);
-
-                    @keyframes slideIn {
-                        from {
-                            opacity: 0;
-                            transform: translateX(-20px);
-                        }
-                        to {
-                            opacity: 1;
-                            transform: translateX(0);
-                        }
-                    }
+                    transition: all 0.22s ease;
 
                     .menu-item-bg {
                         position: absolute;
                         inset: 0;
-                        background: linear-gradient(135deg, rgba(24, 144, 255, 0.08) 0%, rgba(105, 192, 255, 0.04) 100%);
+                        background: rgba(255, 255, 255, 0.04);
                         opacity: 0;
-                        transition: opacity 0.3s ease;
+                        transition: opacity 0.2s ease;
                     }
 
                     &:hover {
-                        transform: translateX(4px);
-                        
                         .menu-item-bg {
                             opacity: 1;
-                        }
-
-                        .menu-icon .icon-glow {
-                            opacity: 0.5;
                         }
                     }
 
                     &.active {
                         .menu-item-bg {
                             opacity: 1;
-                            background: linear-gradient(135deg, rgba(24, 144, 255, 0.15) 0%, rgba(105, 192, 255, 0.08) 100%);
+                            background: rgba(255, 77, 45, 0.14);
                         }
 
                         .menu-icon {
+                            background: #ff4d2d;
+
                             .iconfont {
                                 color: #fff;
-                            }
-                            
-                            .icon-glow {
-                                opacity: 1;
-                                background: rgba(255, 255, 255, 0.3);
                             }
                         }
 
                         .menu-info {
                             .menu-text {
-                                color: #1890ff;
-                                font-weight: 600;
+                                color: #ffffff;
+                                font-weight: 700;
                             }
 
                             .menu-desc {
-                                color: rgba(24, 144, 255, 0.7);
+                                color: #ff9c88;
                             }
                         }
 
                         .active-indicator {
-                            width: 4px;
-                            height: 70%;
-                            background: linear-gradient(180deg, #1890ff, #69c0ff);
+                            width: 3.5px;
+                            height: 66%;
+                            background: #ff4d2d;
                             border-radius: 0 4px 4px 0;
                         }
                     }
@@ -354,56 +342,47 @@ const scrollTo = (index: number) => {
                     .menu-item-content {
                         display: flex;
                         align-items: center;
-                        gap: 14px;
-                        padding: 16px 18px;
+                        gap: 13px;
+                        padding: 14px 16px;
                         position: relative;
 
                         .menu-icon {
-                            width: 44px;
-                            height: 44px;
-                            border-radius: 12px;
-                            background: linear-gradient(135deg, rgba(24, 144, 255, 0.12) 0%, rgba(105, 192, 255, 0.08) 100%);
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 10px;
+                            background: rgba(255, 255, 255, 0.06);
                             display: flex;
                             align-items: center;
                             justify-content: center;
                             position: relative;
-                            transition: all 0.3s ease;
+                            transition: all 0.22s ease;
 
                             .iconfont {
-                                font-size: 20px;
-                                color: #666;
-                                transition: all 0.3s ease;
+                                font-size: 19px;
+                                color: #9ba6b7;
                                 position: relative;
                                 z-index: 1;
                             }
 
                             .icon-glow {
-                                position: absolute;
-                                inset: -2px;
-                                border-radius: 14px;
-                                background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
-                                opacity: 0;
-                                filter: blur(8px);
-                                transition: opacity 0.3s ease;
+                                display: none;
                             }
                         }
 
                         .menu-info {
                             display: flex;
                             flex-direction: column;
-                            gap: 3px;
+                            gap: 2px;
 
                             .menu-text {
-                                font-size: 15px;
-                                font-weight: 500;
-                                color: #333;
-                                transition: all 0.3s ease;
+                                font-size: 14.5px;
+                                font-weight: 600;
+                                color: #d6dde8;
                             }
 
                             .menu-desc {
-                                font-size: 11px;
-                                color: #999;
-                                transition: all 0.3s ease;
+                                font-size: 11.5px;
+                                color: #7c8798;
                             }
                         }
 
@@ -414,33 +393,33 @@ const scrollTo = (index: number) => {
                             transform: translateY(-50%);
                             width: 0;
                             height: 0;
-                            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                            transition: all 0.22s ease;
                         }
                     }
                 }
             }
 
             .sidebar-footer {
-                padding: 20px 24px;
+                padding: 18px 20px;
                 position: relative;
                 z-index: 1;
 
                 .footer-decoration {
                     height: 1px;
-                    background: linear-gradient(90deg, transparent, rgba(24, 144, 255, 0.2), transparent);
-                    margin-bottom: 16px;
+                    background: rgba(255, 255, 255, 0.08);
+                    margin-bottom: 14px;
                 }
 
                 .footer-text {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 8px;
 
                     span {
-                        font-size: 12px;
-                        color: #999;
-                        letter-spacing: 1px;
+                        font-size: 11px;
+                        font-family: ui-monospace, monospace;
+                        color: #6d788a;
+                        letter-spacing: 0.08em;
                     }
                 }
             }
@@ -448,28 +427,33 @@ const scrollTo = (index: number) => {
 
         .right-container {
             flex: 1;
-            overflow: hidden;
-            padding: 16px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f3efe6;
 
             .page-1 {
+                margin-top: 20px;
+
                 .profile-card {
-                    max-width: 400px;
+                    max-width: 460px;
                     border-radius: 16px;
-                    box-shadow: 0 4px 20px rgba(24, 144, 255, 0.1);
-                    border: 1px solid rgba(24, 144, 255, 0.1);
+                    box-shadow: 0 12px 30px rgba(20, 24, 31, 0.08);
+                    border: 1px solid rgba(20, 24, 31, 0.1);
+                    overflow: hidden;
 
                     :deep(.ant-card-head) {
-                        background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
-                        border-radius: 16px 16px 0 0;
-                        
+                        background: #10151d;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
                         .ant-card-head-title {
-                            color: #fff;
-                            font-weight: 600;
+                            color: #ffffff;
+                            font-weight: 700;
                         }
                     }
 
                     :deep(.ant-card-body) {
                         padding: 24px;
+                        background: #ffffff;
                     }
 
                     .form-item {
@@ -487,11 +471,10 @@ const scrollTo = (index: number) => {
 
             .page-2 {
                 border-radius: 16px;
-                background: rgba(255, 255, 255, 0.9);
-                backdrop-filter: blur(10px);
-                box-shadow: 0 4px 20px rgba(24, 144, 255, 0.08);
-                border: 1px solid rgba(24, 144, 255, 0.1);
-                height: calc(100% - 16px);
+                background: #ffffff;
+                box-shadow: 0 10px 28px rgba(20, 24, 31, 0.06);
+                border: 1px solid rgba(20, 24, 31, 0.1);
+                min-height: calc(100% - 16px);
             }
         }
     }

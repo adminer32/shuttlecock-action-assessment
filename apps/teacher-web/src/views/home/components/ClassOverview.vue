@@ -78,7 +78,7 @@ defineProps<{
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e0f2fe;
+  background: #fff0ed;
   border-radius: 12px;
 }
 
