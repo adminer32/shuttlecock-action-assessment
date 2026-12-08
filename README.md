@@ -1,6 +1,6 @@
 <div align="center">
 
-# 翎翼毽球教学平台
+# 凌空 · 毽影（LINGKONG LAB）
 
 **Shuttlecock Action Assessment Platform**
 
@@ -26,6 +26,7 @@
 ## 目录
 
 - [项目简介](#项目简介)
+- [页面预览](#页面预览)
 - [核心功能](#核心功能)
 - [系统架构](#系统架构)
 - [技术栈](#技术栈)
@@ -33,6 +34,7 @@
 - [快速开始](#快速开始)
   - [方式一：容器化部署（推荐）](#方式一容器化部署推荐)
   - [方式二：本地开发](#方式二本地开发)
+  - [内置演示账号与初始化数据](#内置演示账号与初始化数据)
 - [服务与端口](#服务与端口)
 - [配置说明](#配置说明)
 - [文档](#文档)
@@ -43,7 +45,7 @@
 
 ## 项目简介
 
-**翎翼毽球教学平台**是一套面向毽球（Shuttlecock）专项教学的完整解决方案。平台借助计算机视觉与 3D 动作可视化技术，把「动作示范 → 动作捕捉 → 动作评分 → 个性化训练建议」串成闭环，同时为教师提供课堂回放、学情分析、作业批改与 AI 教学建议等教学管理能力。
+**凌空 · 毽影（LINGKONG LAB）**是一套面向毽球（Shuttlecock）专项教学的完整解决方案。平台借助计算机视觉与 3D 动作可视化技术，把「动作示范 → 动作捕捉 → 动作评分 → 个性化训练建议」串成闭环，同时为教师提供课堂回放、学情分析、作业批改与 AI 教学建议等教学管理能力。
 
 平台由**两条独立但协同的业务线**组成：
 
@@ -55,6 +57,54 @@
 两条业务线共享同一个 MySQL 实例与 Redis 实例，数据层互通；AI 能力统一接入 DeepSeek。
 
 > **设计取舍**：学生端后端采用 Go（高并发 WebSocket 流式 AI 对话 + 视频转录），教师端后端采用 Spring Boot（复杂业务编排、多模块分层、Sa-Token 权限体系）。这是历史演进与场景适配共同形成的架构，两端通过 `/api/v0/teacher/*` 轻量旁路与共享数据库保持协同。
+
+---
+
+## 页面预览
+
+全站采用统一的暗色科技编辑风视觉体系（`凌空 · 毽影 / LINGKONG LAB`），以下截图均基于仓库内置的初始化演示数据（`deploy/mysql/init/01_schema_and_demo_data.sql`）真实渲染采集。
+
+### 学生端界面（`apps/student-web`）
+
+![学生端首页 Hero（透视倾斜地平线网格动效）](docs/screenshots/student-home-hero.png)
+
+| 首页核心能力矩阵（Bento） | 学生端登录 |
+| :---: | :---: |
+| ![首页核心能力矩阵](docs/screenshots/student-home-bento.png) | ![学生端登录](docs/screenshots/student-login.png) |
+
+| 智慧课堂 · 课程中心 | 智慧课堂 · 课堂回放与知识点 |
+| :---: | :---: |
+| ![智慧课堂课程中心](docs/screenshots/student-smart-class.png) | ![智慧课堂课堂回放](docs/screenshots/student-class-replay.png) |
+
+| AI 课堂 · 实时学情与周趋势 | AI 学伴 · 笔记、思维导图与词云 |
+| :---: | :---: |
+| ![AI课堂实时学情](docs/screenshots/student-ai-class.png) | ![AI学伴笔记与思维导图](docs/screenshots/student-ai-companion.png) |
+
+| 个人分析 · 学情雷达与动作评分 | 个人分析 · 动作评估与帧级曲线 |
+| :---: | :---: |
+| ![学情分析](docs/screenshots/student-learning-analysis.png) | ![动作分析](docs/screenshots/student-motion-analysis.png) |
+
+| 个人分析 · 体质成分与肌肉分布 | 个人主页 · 档案与训练日程 |
+| :---: | :---: |
+| ![体质分析](docs/screenshots/student-physical-analysis.png) | ![个人主页与日程](docs/screenshots/student-personal-homepage.png) |
+
+### 教师端界面（`apps/teacher-web`）
+
+| 教师端登录 | 教师工作台 · 概览、课表与通知 |
+| :---: | :---: |
+| ![教师端登录](docs/screenshots/teacher-login.png) | ![教师工作台](docs/screenshots/teacher-home.png) |
+
+| 课堂管理 · 回放视频与课堂笔记 | 学习管理 · AI 训练计划与视频推荐 |
+| :---: | :---: |
+| ![课堂管理](docs/screenshots/teacher-classroom.png) | ![学习管理](docs/screenshots/teacher-learning.png) |
+
+| 学情分析 · 班级雷达与成绩分布 | 学情分析 · 学生画像与 AI 教学建议 |
+| :---: | :---: |
+| ![班级学情分析](docs/screenshots/teacher-analysis-class.png) | ![学生学情分析](docs/screenshots/teacher-analysis-student.png) |
+
+| 作业管理 · 布置、提交与在线批改 | 教师个人信息与账号设置 |
+| :---: | :---: |
+| ![作业管理](docs/screenshots/teacher-homework.png) | ![教师个人信息](docs/screenshots/teacher-profile.png) |
 
 ---
 
@@ -198,9 +248,11 @@ shuttlecock-action-assessment/
 │   └── yolo-detector/             # 可选：Python + FastAPI + YOLOv8 课堂视频检测
 ├── deploy/                        # 容器化部署（Podman Compose + 国内镜像加速）
 │   ├── docker/                    # 各服务 Dockerfile 与 Nginx 配置
+│   ├── mysql/init/                # 幂等建表与全量演示数据 SQL（01_schema_and_demo_data.sql）
 │   ├── scripts/                   # 一键构建/启停脚本
 │   └── podman-compose.yml
-├── docs/                          # 项目文档
+├── docs/                          # 项目文档与页面截图
+│   ├── screenshots/               # 学生端与教师端全页面展示截图（README 引用）
 │   ├── architecture.md            # 系统架构
 │   ├── api.md                     # 接口文档
 │   ├── development.md             # 开发指南
@@ -308,6 +360,26 @@ npm run dev                          # :5173
 
 完整环境变量、代码规范与常见问题见 [docs/development.md](docs/development.md)。
 
+### 内置演示账号与初始化数据
+
+仓库在 [`deploy/mysql/init/01_schema_and_demo_data.sql`](deploy/mysql/init/01_schema_and_demo_data.sql) 中内置了涵盖学生端与教师端共 29 张业务表的幂等建表脚本与演示数据（课程分类、课堂回放与知识点、AI 笔记与思维导图、动作评估、体质指标、技能雷达、班级成绩、AI 训练计划、作业与批改、日程与通知等）：
+
+- **容器化部署**：首次启动 MySQL 容器时会自动挂载执行，无需手工导库。
+- **已有库或本地开发**：可直接重复导入（脚本幂等，采用 `INSERT INTO ... ON DUPLICATE KEY UPDATE`）：
+
+```bash
+mysql -h 127.0.0.1 -P 3306 -u lingxi -p lingxi_jianqiu < deploy/mysql/init/01_schema_and_demo_data.sql
+```
+
+初始化完成后可直接登录体验：
+
+| 端口 / 应用 | 账号 | 密码 | 角色信息 |
+| --- | --- | --- | --- |
+| 学生端（`student-web`） | `student01` | `123456` | 林逸飞（学号 `20260001`，初一(1)班 · 毽球专项） |
+| 教师端（`teacher-web`） | `teacher01` | `123456` | 何小荷（体育教学部，负责初一(1)班 / 初一(2)班） |
+
+> 本地演示时可在 `deploy/.env` 中保持 `CLOUDFLARE_TURNSTILE_ENABLED=false` 以跳过登录人机校验；公网生产部署请设为 `true` 并填写有效的 `CLOUDFLARE_TURNSTILE_SECRET`。
+
 ---
 
 ## 服务与端口
@@ -366,6 +438,7 @@ npm run dev                          # :5173
 | `SPRING_DATA_REDIS_HOST` / `SPRING_DATA_REDIS_PORT` / `SPRING_DATA_REDIS_PASSWORD` | Redis |
 | `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` / `DEEPSEEK_MODEL` | DeepSeek |
 | `PUBLIC_VIDEO_PATH` / `PUBLIC_UPLOAD_PATH` | 公共文件（视频/上传）目录 |
+| `CLOUDFLARE_TURNSTILE_ENABLED` | 是否启用登录 Turnstile 人机校验（本地演示默认 `false`，生产建议 `true`） |
 | `CLOUDFLARE_TURNSTILE_SECRET` | 人机验证 Secret |
 
 > ⚠️ **安全提示**：仓库中所有密钥字段均为占位值或空值。生产部署请通过环境变量或密钥管理服务注入，**切勿把真实密钥提交到仓库**。
@@ -398,4 +471,4 @@ npm run dev                          # :5173
 
 本项目基于 [MIT License](LICENSE) 开源。
 
-Copyright (c) 2026 LingYi Shuttlecock Teaching Platform
+Copyright (c) 2026 LingKong Lab · Shuttlecock Action Assessment Platform
